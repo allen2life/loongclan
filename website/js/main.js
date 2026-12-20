@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Dynamic sync from /registry.json (status pills, URLs, and future apps)
-  syncRegistry();
+  syncRegistry().finally(wirePortalGuidesAndTracking);
 });
 
 async function syncRegistry() {
@@ -116,4 +116,33 @@ async function syncRegistry() {
   } catch {
     // Graceful degradation: static HTML cards remain fully functional offline
   }
+}
+
+function wirePortalGuidesAndTracking() {
+  const isZh = document.documentElement.lang?.toLowerCase().startsWith('zh');
+  const cards = document.querySelectorAll('.product-card[data-app-id]');
+  cards.forEach((card) => {
+    const appId = card.getAttribute('data-app-id');
+    if (!appId) return;
+    const btn = card.querySelector('a.btn-play');
+    if (btn && !btn.dataset.trackBound) {
+      btn.dataset.trackBound = '1';
+      btn.addEventListener('click', () => {
+        try {
+          const payload = JSON.stringify({ from_app: 'portal', to_app: appId, placement: 'portal_card' });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('https://api.loongclan.xyz/api/v1/track', new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+          }
+        } catch {}
+      });
+    }
+    if (!card.querySelector('.card-guide-link')) {
+      const guide = document.createElement('a');
+      guide.className = 'card-guide-link';
+      guide.href = (isZh ? '/zh/apps/' : '/apps/') + appId + '/';
+      guide.textContent = isZh ? '玩法与常见问题 →' : 'Guide & FAQ →';
+      guide.style.cssText = 'display:block;text-align:center;margin-top:10px;font-size:0.82rem;color:#b8a57a;text-decoration:none;opacity:0.88;';
+      card.appendChild(guide);
+    }
+  });
 }

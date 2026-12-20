@@ -16,19 +16,99 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://xiangqi.loongclan.xyz/</loc>
+    <loc>https://loongclan.xyz/apps/7drops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/7drops/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/7drops/"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/zh/apps/7drops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/7drops/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/7drops/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/apps/xiangqi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/xiangqi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/xiangqi/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/zh/apps/xiangqi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/xiangqi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/xiangqi/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/apps/hp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/hp/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/hp/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/zh/apps/hp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/hp/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/hp/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/apps/words/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/words/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/words/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/zh/apps/words/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/words/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/words/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/apps/multichess/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/multichess/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/multichess/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/zh/apps/multichess/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/multichess/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/multichess/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://7drops.loongclan.xyz/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xiangqi.loongclan.xyz/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hp.loongclan.xyz/</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://words.loongclan.xyz/</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://multichess.loongclan.xyz/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://loongclan.xyz/privacy</loc>
