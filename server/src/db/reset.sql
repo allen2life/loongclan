@@ -12,3 +12,4 @@ DROP TABLE IF EXISTS rank_scores;
 DROP TABLE IF EXISTS banned_users;
 DROP TABLE IF EXISTS rate_limits;
 DROP TABLE IF EXISTS entitlements;
+DROP TABLE IF EXISTS referral_clicks;

@@ -24,6 +24,28 @@
     return lang.startsWith('zh');
   }
 
+  const TRACK_URL = 'https://api.loongclan.xyz/api/v1/track';
+
+  function sendTrack(fromApp, toApp, placement) {
+    try {
+      const payload = JSON.stringify({
+        from_app: String(fromApp || 'portal').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'portal',
+        to_app: String(toApp || 'portal').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'portal',
+        placement: placement || 'loong_dock',
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(TRACK_URL, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+      } else {
+        fetch(TRACK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    } catch {}
+  }
+
   function withUtm(rawUrl, sourceId, medium) {
     try {
       const u = new URL(rawUrl);
@@ -108,7 +130,7 @@
         const href = escapeHtml(withUtm(app.url, CURRENT_APP_ID, 'loong_dock'));
         const icon = escapeHtml(app.icon || 'https://loongclan.xyz/img/logo_loongclan.png');
         return `
-          <a class="item" href="${href}" target="_blank" rel="noopener">
+          <a class="item" href="${href}" data-to-app="${escapeHtml(app.id || '')}" target="_blank" rel="noopener">
             <img class="icon" src="${icon}" alt="${name}" width="36" height="36" loading="lazy" />
             <div class="meta">
               <div class="name">${name}</div>
@@ -210,7 +232,7 @@
           </div>
           <div class="list">${itemsHtml}</div>
           <div class="foot">
-            <a href="${homeHref}" target="_blank" rel="noopener">${zh ? '访问龙族官网 loongclan.xyz ↗' : 'Visit loongclan.xyz Portal ↗'}</a>
+            <a href="${homeHref}" data-to-app="portal" target="_blank" rel="noopener">${zh ? '访问龙族官网 loongclan.xyz ↗' : 'Visit loongclan.xyz Portal ↗'}</a>
           </div>
         </div>
         <button class="fab" type="button" aria-expanded="false">
@@ -234,6 +256,10 @@
       setOpen(!panel.classList.contains('open'));
     });
     closeBtn.addEventListener('click', () => setOpen(false));
+    panel.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[data-to-app]') : null;
+      if (link) sendTrack(CURRENT_APP_ID || 'portal', link.getAttribute('data-to-app'), 'loong_dock');
+    });
     document.addEventListener('click', (e) => {
       if (!host.contains(e.target)) setOpen(false);
     });
@@ -267,6 +293,7 @@
     for (const app of siblings) {
       const a = document.createElement('a');
       a.href = withUtm(app.url, excludeId, 'loong_inline');
+      a.addEventListener('click', () => sendTrack(excludeId || 'portal', app.id || 'portal', 'loong_inline'));
       a.target = '_blank';
       a.rel = 'noopener';
       a.style.cssText =

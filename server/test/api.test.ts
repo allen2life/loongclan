@@ -635,6 +635,38 @@ async function runTests() {
     assert(activeJson.data?.skus?.includes('7drops_pack_dunhuang'), '已入账的永久买断 SKU 应被只读接口返回');
   }
 
+  // Test 27: 轻量跨应用导流计数 (/api/v1/track + /api/admin/referrals)
+  {
+    const badRes = await app.request('/api/v1/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ from_app: '7drops', to_app: 'words', placement: 'invalid_place' })
+    }, mockEnv);
+    assert(badRes.status === 400, '非法 placement 应返回 400');
+
+    const ok1 = await app.request('/api/v1/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({ from_app: '7drops', to_app: 'words', placement: 'loong_dock' })
+    }, mockEnv);
+    assert(ok1.status === 200, 'sendBeacon text/plain 导流上报应返回 200');
+
+    const ok2 = await app.request('/api/v1/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from_app: '7drops', to_app: 'words', placement: 'loong_inline' })
+    }, mockEnv);
+    assert(ok2.status === 200, '结算页内嵌导流上报应返回 200');
+
+    const refRes = await app.request('/api/admin/referrals?days=7', {
+      headers: { Authorization: `Bearer ${mockEnv.ADMIN_KEY}` }
+    }, mockEnv);
+    assert(refRes.status === 200, '管理员查询导流统计应返回 200');
+    const refJson = await refRes.json() as any;
+    assert(refJson.data?.totalClicks === 2, `导流总点击数应为 2，实际为 ${refJson.data?.totalClicks}`);
+    assert(refJson.data?.byRoute?.length === 2, '应按 loong_dock 与 loong_inline 分别聚合');
+  }
+
   console.log('───────────────────────────────────────────────────────');
   console.log(`测试完成：${passed} 项通过，${failed} 项失败。`);
   console.log('═══════════════════════════════════════════════════════');

@@ -4,6 +4,7 @@ import { syncRoutes } from './routes/sync.ts';
 import { rankRoutes } from './routes/rank.ts';
 import { adminRoutes } from './routes/admin.ts';
 import { entitlementRoutes } from './routes/entitlements.ts';
+import { trackRoutes } from './routes/track.ts';
 import { D1Store } from './db/store.ts';
 
 type Bindings = {
@@ -67,6 +68,7 @@ app.get('/', (c) => {
       sync: '/api/v1/sync',
       rank: '/api/v1/rank',
       entitlements: '/api/v1/entitlements',
+      track: '/api/v1/track',
       admin: '/api/admin',
       console: '/admin/'
     }
@@ -79,6 +81,7 @@ app.get('/health', (c) => c.json({ status: 'ok', timestamp: Date.now() }));
 app.route('/api/v1/sync', syncRoutes);
 app.route('/api/v1/rank', rankRoutes);
 app.route('/api/v1/entitlements', entitlementRoutes);
+app.route('/api/v1/track', trackRoutes);
 app.route('/api/admin', adminRoutes);
 
 // ── 内置管理界面 (SPA) ──
@@ -343,6 +346,18 @@ function getAdminHtml() {
           <h3 class="t-app-dist" style="margin-bottom: 14px; font-family: var(--font-serif);">Data Distribution by Application</h3>
           <div id="stat-app-counts" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
         </div>
+        <div class="content-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="font-family: var(--font-serif);">Cross-App Referrals (30d) / 跨应用导流（近 30 天）</h3>
+            <span id="stat-ref-total" class="badge badge-app">0 clicks</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>From</th><th>To</th><th>Placement</th><th>Clicks</th></tr>
+            </thead>
+            <tbody id="ref-tbody"><tr><td colspan="4" style="color:var(--text-dim);">Loading...</td></tr></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- Sync Snapshots Tab -->
@@ -537,6 +552,18 @@ function getAdminHtml() {
           appsDiv.innerHTML = '';
           for (const [app, cnt] of Object.entries(res.data.appCounts || {})) {
             appsDiv.innerHTML += \`<span class="badge badge-app" style="font-size: 0.9rem; padding: 6px 12px;">\${app}: \${cnt} 份存档</span>\`;
+          }
+        }
+        const refRes = await apiReq('/api/admin/referrals?days=30');
+        const refTbody = document.getElementById('ref-tbody');
+        const refTotal = document.getElementById('stat-ref-total');
+        if (refRes.code === 0 && refRes.data) {
+          if (refTotal) refTotal.textContent = refRes.data.totalClicks + ' clicks';
+          const routes = refRes.data.byRoute || [];
+          if (!routes.length) {
+            refTbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-dim);">No referral clicks yet.</td></tr>';
+          } else {
+            refTbody.innerHTML = routes.map(r => \`<tr><td><span class="badge badge-app">\${r.from_app}</span></td><td><span class="badge badge-app">\${r.to_app}</span></td><td class="mono">\${r.placement}</td><td class="mono" style="color:var(--accent);font-weight:700;">\${r.clicks}</td></tr>\`).join('');
           }
         }
       } catch(e) {}
