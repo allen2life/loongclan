@@ -252,8 +252,17 @@
     if (!siblings.length) return;
 
     const zh = opts.lang ? String(opts.lang).startsWith('zh') : isZh();
+    const prev = container.querySelector('[data-loong-inline]');
+    if (prev) prev.remove();
+    const outer = document.createElement('div');
+    outer.setAttribute('data-loong-inline', '1');
+    outer.style.cssText = 'margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,168,106,0.28);text-align:left;';
+    const heading = document.createElement('div');
+    heading.textContent = zh ? '继续探索龙族文化应用' : 'More from LoongClan';
+    heading.style.cssText = 'font-size:11px;font-weight:600;letter-spacing:0.06em;opacity:0.72;margin-bottom:8px;';
+    outer.appendChild(heading);
     const wrap = document.createElement('div');
-    wrap.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;';
+    wrap.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;';
 
     for (const app of siblings) {
       const a = document.createElement('a');
@@ -268,7 +277,8 @@
       a.innerHTML = `<img src="${icon}" alt="${name}" width="32" height="32" style="border-radius:6px;flex-shrink:0;" loading="lazy" /><div style="min-width:0;flex:1;"><div style="font-size:13px;font-weight:600;">${name} ↗</div><div style="font-size:11px;opacity:0.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${tagline}</div></div>`;
       wrap.appendChild(a);
     }
-    container.appendChild(wrap);
+    outer.appendChild(wrap);
+    container.appendChild(outer);
   }
 
   window.LoongDock = { loadApps, renderInline };
