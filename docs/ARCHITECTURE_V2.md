@@ -18,7 +18,8 @@
 | **`7drops`** | 公开开源（MIT） | `7drops.loongclan.xyz` | Cloudflare Pages（PWA） | `api.loongclan.xyz` | 海外优先文化竞猜；公开仓仅含样例卷，生产全量题库由 CI 从 `culture-corpus` 注入 |
 | **`recite`** | 公开开源（MIT，音视频/教研资产独立授权） | `hp.loongclan.xyz`（`hp` = Half-Page） | Cloudflare Pages + 同源 Functions（D1 + R2） | **同源独立运行** | 儿童纸电闭环古诗词伴读；独立维护 `sync/rank/art` 与 R2 媒体存证 |
 | **`chessblast` → `xiangqi`** | `chessblast` **私有** → `xiangqi` 公开镜像 | `xiangqi.loongclan.xyz` | Cloudflare Pages + WASM 引擎 | **`api.loongclan.xyz`（路线 A）** | C++ 引擎源码留私有仓，仅发布 `.wasm`；淘汰旧版 Go VPS 反代，全面迁入统一底座 |
-| **`words`** | 公开 | `words.loongclan.xyz` | Cloudflare Pages（PWA） | `api.loongclan.xyz` | 《诗藏》《文脉》双模式诗词文化解谜 |
+| **`words`** | 公开 | `multichess.loongclan.xyz` | `allen2life/multichess`（私有） | 独立 Cloudflare Worker + Durable Objects (`RoomDO`) + D1 (`multichess_db`) + R2 (`multichess-voice`) | 已上线 |
+| `words.loongclan.xyz` | Cloudflare Pages（PWA） | `api.loongclan.xyz` | 《诗藏》《文脉》双模式诗词文化解谜 |
 
 ---
 
