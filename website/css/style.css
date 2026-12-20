@@ -680,3 +680,27 @@ footer a:hover {
   .header-nav.nav-open { display: flex; }
   .pass-input { width: 90px; font-size: 0.95rem; }
 }
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+.product-actions .btn-play {
+  margin-top: 0;
+}
+.card-guide-link {
+  display: block;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #c9b583;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.card-guide-link:hover {
+  color: #f0d78c;
+  background: rgba(212, 175, 55, 0.08);
+}
