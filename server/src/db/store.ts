@@ -64,6 +64,26 @@ export interface RankQueryResult {
   totalCount: number;
 }
 
+export interface UgcPuzzleRecord {
+  id: string;
+  app_id: string;
+  title: string;
+  author_name: string;
+  payload: string;
+  board_size: string;
+  max_pieces: number;
+  max_turns: number;
+  enemy_count: number;
+  author_pieces: number;
+  author_turns: number;
+  author_score: number;
+  plays: number;
+  clears: number;
+  clear_rate: number | null;
+  created_at: number;
+  updated_at: number;
+}
+
 export interface SystemStats {
   totalSnapshots: number;
   totalRankScores: number;
@@ -117,7 +137,27 @@ export class D1Store {
         created_at INTEGER NOT NULL DEFAULT 0,
         updated_at INTEGER NOT NULL DEFAULT 0
       )`,
-      `CREATE INDEX IF NOT EXISTS idx_entitlements_lookup ON entitlements (user_hash, app_id, status)`
+      `CREATE INDEX IF NOT EXISTS idx_entitlements_lookup ON entitlements (user_hash, app_id, status)`,
+      `CREATE TABLE IF NOT EXISTS ugc_puzzles (
+        id TEXT PRIMARY KEY,
+        app_id TEXT NOT NULL DEFAULT 'xiangqi',
+        title TEXT NOT NULL DEFAULT '',
+        author_name TEXT NOT NULL DEFAULT 'Anonymous',
+        payload TEXT NOT NULL,
+        board_size TEXT NOT NULL DEFAULT '7x7',
+        max_pieces INTEGER NOT NULL DEFAULT 2,
+        max_turns INTEGER NOT NULL DEFAULT 1,
+        enemy_count INTEGER NOT NULL DEFAULT 0,
+        author_pieces INTEGER NOT NULL DEFAULT 2,
+        author_turns INTEGER NOT NULL DEFAULT 1,
+        author_score INTEGER NOT NULL DEFAULT 0,
+        plays INTEGER NOT NULL DEFAULT 0,
+        clears INTEGER NOT NULL DEFAULT 0,
+        created_at INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL DEFAULT 0
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_ugc_puzzles_app_created ON ugc_puzzles (app_id, created_at DESC)`,
+      `CREATE INDEX IF NOT EXISTS idx_ugc_puzzles_app_plays ON ugc_puzzles (app_id, plays DESC, clears DESC)`
     ];
 
     for (const sql of ddlStatements) {
@@ -641,5 +681,144 @@ export class D1Store {
     }));
     const totalClicks = byRoute.reduce((acc, r) => acc + r.clicks, 0);
     return { days: safeDays, totalClicks, byRoute, daily };
+  }
+
+  // ── UGC Puzzle Plaza Operations (Zero-Login Route A) ──
+
+  private static mapUgcPuzzleRow(r: any): UgcPuzzleRecord {
+    const plays = Number(r.plays) || 0;
+    const clears = Number(r.clears) || 0;
+    return {
+      id: String(r.id),
+      app_id: String(r.app_id),
+      title: String(r.title || ''),
+      author_name: String(r.author_name || 'Anonymous'),
+      payload: String(r.payload),
+      board_size: String(r.board_size || '7x7'),
+      max_pieces: Number(r.max_pieces) || 2,
+      max_turns: Number(r.max_turns) || 1,
+      enemy_count: Number(r.enemy_count) || 0,
+      author_pieces: Number(r.author_pieces) || 2,
+      author_turns: Number(r.author_turns) || 1,
+      author_score: Number(r.author_score) || 0,
+      plays,
+      clears,
+      clear_rate: plays > 0 ? Math.round((clears / plays) * 100) : null,
+      created_at: Number(r.created_at) || 0,
+      updated_at: Number(r.updated_at) || 0,
+    };
+  }
+
+  private static async computePuzzleId(appId: string, payload: string): Promise<string> {
+    const data = new TextEncoder().encode(`${appId}:${payload}`);
+    const digest = await crypto.subtle.digest('SHA-256', data);
+    const hex = Array.from(new Uint8Array(digest).slice(0, 6))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    return `pz_${hex}`;
+  }
+
+  async publishUgcPuzzle(input: {
+    app_id: string;
+    title: string;
+    author_name: string;
+    payload: string;
+    board_size: string;
+    max_pieces: number;
+    max_turns: number;
+    enemy_count: number;
+    author_pieces: number;
+    author_turns: number;
+    author_score: number;
+  }): Promise<{ created: boolean; puzzle: UgcPuzzleRecord }> {
+    const id = await D1Store.computePuzzleId(input.app_id, input.payload);
+    const existing = await this.db
+      .prepare('SELECT * FROM ugc_puzzles WHERE id = ?')
+      .bind(id)
+      .first();
+    if (existing) {
+      return { created: false, puzzle: D1Store.mapUgcPuzzleRow(existing) };
+    }
+
+    const now = Date.now();
+    await this.db
+      .prepare(
+        `INSERT OR IGNORE INTO ugc_puzzles (
+           id, app_id, title, author_name, payload, board_size,
+           max_pieces, max_turns, enemy_count,
+           author_pieces, author_turns, author_score,
+           plays, clears, created_at, updated_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)`
+      )
+      .bind(
+        id,
+        input.app_id,
+        input.title,
+        input.author_name,
+        input.payload,
+        input.board_size,
+        input.max_pieces,
+        input.max_turns,
+        input.enemy_count,
+        input.author_pieces,
+        input.author_turns,
+        input.author_score,
+        now,
+        now
+      )
+      .run();
+
+    const row = await this.db.prepare('SELECT * FROM ugc_puzzles WHERE id = ?').bind(id).first();
+    return { created: true, puzzle: D1Store.mapUgcPuzzleRow(row) };
+  }
+
+  async listUgcPuzzles(
+    appId: string,
+    sort: 'hot' | 'new' | 'hard' = 'hot',
+    limit = 20
+  ): Promise<UgcPuzzleRecord[]> {
+    const orderSql =
+      sort === 'new'
+        ? 'created_at DESC'
+        : sort === 'hard'
+          ? 'CASE WHEN plays >= 3 THEN 0 ELSE 1 END ASC, (CAST(clears AS REAL) / CASE WHEN plays > 0 THEN plays ELSE 1 END) ASC, plays DESC, created_at DESC'
+          : '(plays + clears * 2) DESC, created_at DESC';
+
+    const rows = await this.db
+      .prepare(`SELECT * FROM ugc_puzzles WHERE app_id = ? ORDER BY ${orderSql} LIMIT ?`)
+      .bind(appId, limit)
+      .all();
+
+    return (rows.results || []).map((r) => D1Store.mapUgcPuzzleRow(r));
+  }
+
+  async recordUgcPuzzleAttempt(
+    id: string,
+    won: boolean
+  ): Promise<{ id: string; plays: number; clears: number; clear_rate: number | null } | null> {
+    const now = Date.now();
+    const res = await this.db
+      .prepare(
+        `UPDATE ugc_puzzles
+         SET plays = plays + 1, clears = clears + ?, updated_at = ?
+         WHERE id = ?`
+      )
+      .bind(won ? 1 : 0, now, id)
+      .run();
+
+    const row = await this.db
+      .prepare('SELECT id, plays, clears FROM ugc_puzzles WHERE id = ?')
+      .bind(id)
+      .first<{ id: string; plays: number; clears: number }>();
+
+    if (!row || (res.meta && res.meta.changes === 0)) return null;
+    const plays = Number(row.plays) || 0;
+    const clears = Number(row.clears) || 0;
+    return {
+      id: row.id,
+      plays,
+      clears,
+      clear_rate: plays > 0 ? Math.round((clears / plays) * 100) : null,
+    };
   }
 }

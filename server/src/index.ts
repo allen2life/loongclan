@@ -5,6 +5,7 @@ import { rankRoutes } from './routes/rank.ts';
 import { adminRoutes } from './routes/admin.ts';
 import { entitlementRoutes } from './routes/entitlements.ts';
 import { trackRoutes } from './routes/track.ts';
+import { puzzleRoutes } from './routes/puzzles.ts';
 import { D1Store } from './db/store.ts';
 
 type Bindings = {
@@ -69,6 +70,7 @@ app.get('/', (c) => {
       rank: '/api/v1/rank',
       entitlements: '/api/v1/entitlements',
       track: '/api/v1/track',
+      puzzles: '/api/v1/puzzles',
       admin: '/api/admin',
       console: '/admin/'
     }
@@ -82,6 +84,7 @@ app.route('/api/v1/sync', syncRoutes);
 app.route('/api/v1/rank', rankRoutes);
 app.route('/api/v1/entitlements', entitlementRoutes);
 app.route('/api/v1/track', trackRoutes);
+app.route('/api/v1/puzzles', puzzleRoutes);
 app.route('/api/admin', adminRoutes);
 
 // ── 内置管理界面 (SPA) ──
