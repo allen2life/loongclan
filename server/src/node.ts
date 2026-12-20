@@ -15,7 +15,7 @@ const __dirname = dirname(__filename);
 
 const port = parseInt(process.env.PORT || '8787', 10);
 const dbPath = process.env.SQLITE_PATH || resolve(process.cwd(), 'loongclan.db');
-const adminKey = process.env.ADMIN_KEY || 'loongclan_admin_888';
+const adminKey = (process.env.ADMIN_KEY || '').trim();
 
 console.log(`[LoongClan Server] 初始化本地 SQLite: ${dbPath}`);
 const sqlite = new DatabaseSync(dbPath);
@@ -145,6 +145,6 @@ server.listen(port, () => {
   console.log(`  🐉 龙族 (LoongClan) 通用平台服务已就绪 (Node.js 独立模式)`);
   console.log(`  - 服务监听端口: http://localhost:${port}`);
   console.log(`  - 管理控制台:   http://localhost:${port}/admin/`);
-  console.log(`  - 默认管理密码: ${adminKey}`);
+  console.log(`  - 管理接口状态: ${adminKey ? '已启用 (ADMIN_KEY 已配置)' : '已禁用 (未设置 ADMIN_KEY)'}`);
   console.log(`═══════════════════════════════════════════════════════`);
 });

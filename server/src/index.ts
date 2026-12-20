@@ -3,6 +3,7 @@ import { cors } from 'hono/cors';
 import { syncRoutes } from './routes/sync.ts';
 import { rankRoutes } from './routes/rank.ts';
 import { adminRoutes } from './routes/admin.ts';
+import { entitlementRoutes } from './routes/entitlements.ts';
 import { D1Store } from './db/store.ts';
 
 type Bindings = {
@@ -27,17 +28,29 @@ app.use('*', async (c, next) => {
   await next();
 });
 
-// ── 全局 CORS 中间件 ──
+// ── 全局 CORS 中间件（ARCHITECTURE v2.0：正则通配 *.loongclan.xyz + 本地开发） ──
+const LOONGCLAN_ORIGIN_RE = /^https:\/\/([a-z0-9-]+\.)?loongclan\.xyz$/i;
+const LOCALHOST_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+
+function isOriginAllowed(origin: string, rawAllowList?: string): boolean {
+  if (!origin) return false;
+  if (LOONGCLAN_ORIGIN_RE.test(origin) || LOCALHOST_ORIGIN_RE.test(origin)) return true;
+  const list = (rawAllowList || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return list.includes('*') || list.includes(origin);
+}
+
 app.use('*', async (c, next) => {
-  const allowed = (c.env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim());
-  const origin = c.req.header('Origin') || '*';
-  const isAllowed = allowed.includes('*') || allowed.includes(origin);
+  const reqOrigin = c.req.header('Origin') || '';
+  const allowed = isOriginAllowed(reqOrigin, c.env.ALLOWED_ORIGINS);
 
   const corsMiddleware = cors({
-    origin: isAllowed ? origin : allowed[0],
+    origin: allowed ? reqOrigin : '',
     allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization', 'X-Admin-Token', 'X-Requested-With'],
-    credentials: origin !== '*'
+    credentials: allowed
   });
 
   return corsMiddleware(c, next);
@@ -53,6 +66,7 @@ app.get('/', (c) => {
     endpoints: {
       sync: '/api/v1/sync',
       rank: '/api/v1/rank',
+      entitlements: '/api/v1/entitlements',
       admin: '/api/admin',
       console: '/admin/'
     }
@@ -64,6 +78,7 @@ app.get('/health', (c) => c.json({ status: 'ok', timestamp: Date.now() }));
 // ── 路由挂载 ──
 app.route('/api/v1/sync', syncRoutes);
 app.route('/api/v1/rank', rankRoutes);
+app.route('/api/v1/entitlements', entitlementRoutes);
 app.route('/api/admin', adminRoutes);
 
 // ── 内置管理界面 (SPA) ──

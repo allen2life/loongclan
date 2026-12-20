@@ -1,7 +1,8 @@
 /**
- * 数据库操作统一层 (D1 / SQLite Store)
- * 遵从 SPEC_IDENTITY、SPEC_SYNC 与 SPEC_RANK 规范
+ * 数据库操作统一层 (D1 / SQLite Store · ARCHITECTURE v2.0)
+ * 遵从 SPEC_IDENTITY v1.2、SPEC_SYNC 与 SPEC_RANK 规范
  */
+import { verifyTokenMatch } from '../auth/kouling.ts';
 
 export interface SyncRecord {
   app_id: string;
@@ -32,6 +33,19 @@ export interface RankScoreRecord {
   created_at?: number;
 }
 
+export interface EntitlementRecord {
+  id: number;
+  user_hash: string;
+  app_id: string;
+  sku: string;
+  provider: string;
+  order_ref: string;
+  status: string;
+  expires_at: number;
+  created_at: number;
+  updated_at: number;
+}
+
 export interface RankQueryResult {
   list: Array<{
     rank: number;
@@ -45,7 +59,7 @@ export interface RankQueryResult {
   userRank?: {
     rank: number;
     score: number;
-    stars: number;
+    stars?: number;
   };
   totalCount: number;
 }
@@ -63,14 +77,6 @@ export class D1Store {
     this.db = db;
   }
 
-  /**
-   * 幂等补齐历史库缺失的列。
-   *
-   * 背景：线上早期建表语句与当前代码存在漂移，缺失列会导致运行期 SQL 报错
-   * （如 rank_scores.updated_at 缺失 → 刷新成绩 500）。
-   * SQLite 的 ADD COLUMN 不支持 IF NOT EXISTS，因此先查 PRAGMA table_info，
-   * 缺列时才 ALTER，并容忍并发重复执行。
-   */
   private static readonly REQUIRED_COLUMNS: Record<string, Array<[string, string]>> = {
     rank_scores: [['updated_at', 'INTEGER NOT NULL DEFAULT 0']],
     sync_snapshots: [
@@ -86,12 +92,47 @@ export class D1Store {
     ]
   };
 
+  /**
+   * 幂等补齐历史库缺失的新表与列（identities / entitlements / 缺失列）
+   */
   async ensureColumns(): Promise<void> {
+    const ddlStatements = [
+      `CREATE TABLE IF NOT EXISTS identities (
+        app_id TEXT NOT NULL,
+        user_hash TEXT NOT NULL,
+        sync_token TEXT NOT NULL,
+        created_at INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (app_id, user_hash)
+      )`,
+      `CREATE TABLE IF NOT EXISTS entitlements (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_hash TEXT NOT NULL,
+        app_id TEXT NOT NULL,
+        sku TEXT NOT NULL,
+        provider TEXT NOT NULL,
+        order_ref TEXT NOT NULL UNIQUE,
+        status TEXT NOT NULL DEFAULT 'active',
+        expires_at INTEGER NOT NULL DEFAULT 0,
+        created_at INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL DEFAULT 0
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_entitlements_lookup ON entitlements (user_hash, app_id, status)`
+    ];
+
+    for (const sql of ddlStatements) {
+      try {
+        await this.db.prepare(sql).run();
+      } catch {
+        // 并发创建或已存在，忽略
+      }
+    }
+
     for (const [table, cols] of Object.entries(D1Store.REQUIRED_COLUMNS)) {
       try {
         const info = await this.db.prepare(`PRAGMA table_info(${table})`).all();
         const existing = new Set((info.results || []).map((r: any) => String(r.name)));
-        if (existing.size === 0) continue; // 表不存在，由 schema.sql 负责建表
+        if (existing.size === 0) continue;
         for (const [name, ddl] of cols) {
           if (existing.has(name)) continue;
           try {
@@ -104,6 +145,90 @@ export class D1Store {
         // 该表不可读，跳过
       }
     }
+  }
+
+  // ── Identity Anti-TOFU Operations ──
+
+  /**
+   * 校验或首次原子绑定 (app_id, user_hash) -> sync_token。
+   * 兼容 V1 历史快照：若 identities 无记录但 sync_snapshots 已有绑定，先沿用历史 sync_token 补录再比对。
+   */
+  async verifyOrBindIdentity(appId: string, userHash: string, syncToken: string): Promise<{ ok: boolean; bound: boolean }> {
+    const hash = userHash.toLowerCase();
+    const token = syncToken.toLowerCase();
+    const now = Date.now();
+
+    const existing = await this.db
+      .prepare('SELECT sync_token FROM identities WHERE app_id = ? AND user_hash = ?')
+      .bind(appId, hash)
+      .first<{ sync_token: string }>();
+
+    if (existing?.sync_token) {
+      return { ok: verifyTokenMatch(existing.sync_token, token), bound: false };
+    }
+
+    await this.db
+      .prepare(
+        `INSERT OR IGNORE INTO identities (app_id, user_hash, sync_token, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?)`
+      )
+      .bind(appId, hash, token, now, now)
+      .run();
+
+    // 重新读取以防并发首次写入竞争
+    const boundRow = await this.db
+      .prepare('SELECT sync_token FROM identities WHERE app_id = ? AND user_hash = ?')
+      .bind(appId, hash)
+      .first<{ sync_token: string }>();
+
+    if (!boundRow?.sync_token) {
+      return { ok: false, bound: false };
+    }
+
+    return {
+      ok: verifyTokenMatch(boundRow.sync_token, token),
+      bound: true
+    };
+  }
+
+  /**
+   * 仅校验已存在的身份绑定（用于 purge 等只校验不新建绑定的操作）
+   */
+  async verifyExistingIdentity(appId: string, userHash: string, syncToken: string): Promise<boolean> {
+    const hash = userHash.toLowerCase();
+    const token = syncToken.toLowerCase();
+
+    const existing = await this.db
+      .prepare('SELECT sync_token FROM identities WHERE app_id = ? AND user_hash = ?')
+      .bind(appId, hash)
+      .first<{ sync_token: string }>();
+    if (existing?.sync_token) {
+      return verifyTokenMatch(existing.sync_token, token);
+    }
+
+    const snapshot = await this.getSnapshot(appId, hash);
+    if (snapshot?.sync_token) {
+      return verifyTokenMatch(snapshot.sync_token, token);
+    }
+
+    return true;
+  }
+
+  // ── Entitlements Operations (Read-Only for Clients) ──
+
+  async getActiveEntitlements(appId: string, userHash: string): Promise<EntitlementRecord[]> {
+    const now = Date.now();
+    const rows = await this.db
+      .prepare(
+        `SELECT id, user_hash, app_id, sku, provider, order_ref, status, expires_at, created_at, updated_at
+         FROM entitlements
+         WHERE user_hash = ? AND (app_id = ? OR app_id = '*') AND status = 'active'
+           AND (expires_at = 0 OR expires_at > ?)
+         ORDER BY created_at ASC`
+      )
+      .bind(userHash.toLowerCase(), appId, now)
+      .all<EntitlementRecord>();
+    return rows.results || [];
   }
 
   // ── Sync Operations ──
@@ -122,7 +247,6 @@ export class D1Store {
     const now = Date.now();
 
     if (existing) {
-      // 冲突判定：如果本地版本落后于云端版本
       if (record.version < existing.version) {
         return {
           version: existing.version,
@@ -198,7 +322,8 @@ export class D1Store {
     const hash = userHash.toLowerCase();
     await this.db.batch([
       this.db.prepare('DELETE FROM sync_snapshots WHERE app_id = ? AND user_hash = ?').bind(appId, hash),
-      this.db.prepare('DELETE FROM rank_scores WHERE app_id = ? AND user_hash = ?').bind(appId, hash)
+      this.db.prepare('DELETE FROM rank_scores WHERE app_id = ? AND user_hash = ?').bind(appId, hash),
+      this.db.prepare('DELETE FROM identities WHERE app_id = ? AND user_hash = ?').bind(appId, hash)
     ]);
   }
 
@@ -265,7 +390,6 @@ export class D1Store {
             .bind(record.score, record.stars, record.nickname, record.extra_data, now, now, existing.id)
             .run();
         } catch {
-          // 兼容尚未补齐 updated_at 列的历史库
           await this.db
             .prepare(
               `UPDATE rank_scores
@@ -300,7 +424,6 @@ export class D1Store {
         .run();
     }
 
-    // 计算当前排名
     const rankInfo = await this.getUserRank(record.app_id, record.board_id, record.period, record.time_bucket, userHash, sortOrder);
     return {
       rank: rankInfo?.rank || 1,
@@ -445,8 +568,8 @@ export class D1Store {
     return {
       totalSnapshots: snapshotsCount?.c || 0,
       totalRankScores: rankCount?.c || 0,
-      totalBanned: bannedCount?.c || 0,
-      appCounts
+      appCounts,
+      totalBanned: bannedCount?.c || 0
     };
   }
 }

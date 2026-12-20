@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { D1Store } from '../db/store.ts';
+import { verifyTokenMatch } from '../auth/kouling.ts';
 
 type Bindings = {
   DB: D1Database;
@@ -9,17 +10,21 @@ type Bindings = {
 
 export const adminRoutes = new Hono<{ Bindings: Bindings }>();
 
-// 简单 Admin 鉴权中间件
+// Fail-Closed Admin 鉴权中间件：未配置 ADMIN_KEY 时强制禁用管理接口
 adminRoutes.use('*', async (c, next) => {
+  const expectedKey = (c.env.ADMIN_KEY || '').trim();
+  if (!expectedKey) {
+    return c.json({ code: 503, err_code: 'admin_not_configured', message: '未配置 ADMIN_KEY，管理接口已禁用' }, 503);
+  }
+
   if (c.req.path.endsWith('/login')) {
     return next();
   }
 
   const authHeader = c.req.header('Authorization');
   const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : c.req.header('X-Admin-Token');
-  const expectedKey = c.env.ADMIN_KEY || 'loongclan_admin_888';
 
-  if (!token || token !== expectedKey) {
+  if (!token || !verifyTokenMatch(token, expectedKey)) {
     return c.json({ code: 401, err_code: 'unauthorized', message: '管理员未认证或 Token 无效' }, 401);
   }
 
@@ -31,9 +36,13 @@ adminRoutes.post('/login', async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const { username, password } = body;
   const expectedUser = c.env.ADMIN_USERNAME || 'admin';
-  const expectedKey = c.env.ADMIN_KEY || 'loongclan_admin_888';
+  const expectedKey = (c.env.ADMIN_KEY || '').trim();
 
-  if (password === expectedKey && (!username || username === expectedUser)) {
+  if (!expectedKey) {
+    return c.json({ code: 503, err_code: 'admin_not_configured', message: '未配置 ADMIN_KEY，管理接口已禁用' }, 503);
+  }
+
+  if (typeof password === 'string' && verifyTokenMatch(password, expectedKey) && (!username || username === expectedUser)) {
     return c.json({
       code: 0,
       message: 'ok',

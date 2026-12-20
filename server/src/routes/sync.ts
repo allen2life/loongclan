@@ -25,7 +25,7 @@ type AuthErr = { code: number; err_code: string; message: string; status: 400 | 
  * 仅在显式开启 ALLOW_PLAINTEXT_KOULING=true 的临时过渡期才接受，且仅在内存中派生，绝不落库。
  */
 function resolveToken(env: any, body: any): { token: string; err?: AuthErr } {
-  const { syncToken, kouling, userHash } = body;
+  const { syncToken, kouling, userHash } = body || {};
   const allowPlaintext = flag(env.ALLOW_PLAINTEXT_KOULING, false);
 
   if (kouling !== undefined && kouling !== null && kouling !== '') {
@@ -87,7 +87,6 @@ syncRoutes.post('/upload', async (c) => {
     return c.json({ code: 400, err_code: 'missing_app_id', message: '缺少或非法 appId (1-32 位字母数字_-)' }, 400);
   }
 
-  // 校验 userHash (必须为 64 位十六进制)
   if (!userHash || typeof userHash !== 'string' || !isValidHash(userHash)) {
     return c.json({ code: 400, err_code: 'invalid_user_hash', message: 'userHash 格式不合法 (需为 64 位十六进制)' }, 400);
   }
@@ -104,7 +103,12 @@ syncRoutes.post('/upload', async (c) => {
     return c.json({ code: 403, err_code: 'user_banned', message: '该账号已被限制同步' }, 403);
   }
 
-  // 检查已有记录的鉴权密文绑定
+  // 防 TOFU 抢注：统一通过 identities 表原子校验或首次绑定
+  const identity = await store.verifyOrBindIdentity(appId, normalizedHash, effectiveToken);
+  if (!identity.ok) {
+    return c.json({ code: 401, err_code: 'token_mismatch', message: '鉴权密文与已绑定的云端记录不一致' }, 401);
+  }
+
   const existing = await store.getSnapshot(appId, normalizedHash);
   if (existing && existing.sync_token && !verifyTokenMatch(existing.sync_token, effectiveToken)) {
     return c.json({ code: 401, err_code: 'token_mismatch', message: '鉴权密文与已绑定的云端记录不一致' }, 401);
@@ -136,7 +140,6 @@ syncRoutes.post('/upload', async (c) => {
     return c.json({ code: 413, err_code: 'payload_too_large', message: '快照数据超过 1MiB 上限' }, 413);
   }
 
-  // 确定目标版本号
   const targetVersion = force
     ? ((existing?.version || 0) + 1)
     : Math.max((existing?.version || 0) + 1, incomingLocalVersion || 1);
@@ -216,20 +219,21 @@ syncRoutes.post('/download', async (c) => {
   });
 });
 
-// 3. 查询快照元数据 (Snapshot Metadata)
+// 3. 查询快照元数据 (Snapshot Metadata · 同时支持 GET query 与 POST JSON body)
 syncRoutes.all('/meta', async (c) => {
-  let appId = c.req.query('appId');
-  let userHash = c.req.query('userHash');
-  const syncTokenQuery = c.req.query('syncToken');
-
-  if (!appId || !userHash) {
-    const body = await c.req.json().catch(() => ({}));
-    appId = appId || body.appId;
-    userHash = userHash || body.userHash;
-  }
+  const body = c.req.method === 'GET' ? {} : await c.req.json().catch(() => ({}));
+  const appId = c.req.query('appId') || body?.appId;
+  const userHash = c.req.query('userHash') || body?.userHash;
+  const syncToken = c.req.query('syncToken') || body?.syncToken;
+  const kouling = body?.kouling;
 
   if (!isValidAppId(appId) || !userHash || !isValidHash(userHash)) {
     return c.json({ code: 400, err_code: 'bad_request', message: '缺少合法 appId 或 userHash' }, 400);
+  }
+
+  const auth = resolveToken(c.env, { syncToken, kouling, userHash });
+  if (auth.err && auth.err.err_code === 'plaintext_kouling_rejected') {
+    return c.json({ code: auth.err.code, err_code: auth.err.err_code, message: auth.err.message }, auth.err.status);
   }
 
   // 元数据接口同样需要鉴权，避免第三方探测某口令是否在用云端
@@ -239,7 +243,6 @@ syncRoutes.all('/meta', async (c) => {
     return c.json({ code: 404, err_code: 'no_snapshot', message: '未找到对应元信息' }, 404);
   }
 
-  const auth = resolveToken(c.env, { syncToken: syncTokenQuery });
   if (auth.err || !verifyTokenMatch(record.sync_token, auth.token)) {
     return c.json({ code: 401, err_code: 'token_mismatch', message: '鉴权密文不匹配' }, 401);
   }
@@ -317,12 +320,13 @@ syncRoutes.post('/purge', async (c) => {
   }
 
   const store = new D1Store(c.env.DB);
-  const snapshot = await store.getSnapshot(appId, userHash.toLowerCase());
-  if (snapshot && snapshot.sync_token && !verifyTokenMatch(snapshot.sync_token, auth.token)) {
+  const normalizedHash = userHash.toLowerCase();
+  const identityOk = await store.verifyExistingIdentity(appId, normalizedHash, auth.token);
+  if (!identityOk) {
     return c.json({ code: 401, err_code: 'token_mismatch', message: '鉴权密文不匹配' }, 401);
   }
 
-  await store.deleteUserData(appId, userHash.toLowerCase());
+  await store.deleteUserData(appId, normalizedHash);
 
   return c.json({
     code: 0,
