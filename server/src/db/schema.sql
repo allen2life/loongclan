@@ -1,10 +1,22 @@
 -- ═══════════════════════════════════════════════════════════════
--- 龙族统一平台数据表 (D1 / SQLite Schema)
--- 遵从 SPEC_IDENTITY 与 SPEC_SYNC 铁律：
+-- 龙族统一平台数据表 (D1 / SQLite Schema · ARCHITECTURE v2.0)
+-- 遵从 SPEC_IDENTITY v1.2 与 SPEC_SYNC 铁律：
 -- 1. 口令原文 100% 留在前端客户端，绝对不离机，服务端绝不存储明文口令；
 -- 2. 身份验证使用 64 位私密鉴权密文 (sync_token)，公开标识使用 64 位 user_hash；
 -- 3. 界面与榜单只展示用户昵称 (nickname)，绝不公开口令。
 -- ═══════════════════════════════════════════════════════════════
+
+-- 0. 身份强绑定表 (Anti-TOFU Identity Binding)
+-- 任何 (app_id, user_hash) 首次写入快照或排行榜时即原子锁定 sync_token，
+-- 防止攻击者从公开排行榜获取 user_hash 后抢先绑定或冒名写入。
+CREATE TABLE IF NOT EXISTS identities (
+  app_id      TEXT NOT NULL,
+  user_hash   TEXT NOT NULL,
+  sync_token  TEXT NOT NULL,
+  created_at  INTEGER NOT NULL DEFAULT 0,
+  updated_at  INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (app_id, user_hash)
+);
 
 -- 1. 通用数据快照表 (Universal Sync Snapshots)
 CREATE TABLE IF NOT EXISTS sync_snapshots (
@@ -47,9 +59,6 @@ CREATE INDEX IF NOT EXISTS idx_rank_query ON rank_scores (
   app_id, board_id, period, time_bucket, score DESC, publish_time ASC
 );
 
--- 2b. 旧库迁移：补齐 updated_at 列（store.submitScore 的 UPDATE 路径依赖此列）
---     SQLite 不支持 IF NOT EXISTS 的 ADD COLUMN，故在 server 启动时按需执行（见 store.ensureColumns）
-
 -- 3. 封禁名单 (Banned User Hashes)
 CREATE TABLE IF NOT EXISTS banned_users (
   user_hash TEXT PRIMARY KEY,
@@ -66,3 +75,21 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 );
 
 CREATE INDEX IF NOT EXISTS idx_rate_window ON rate_limits (window_start);
+
+-- 5. 商业化权益账本 (Server-Authoritative Entitlements · ARCHITECTURE v2.0)
+-- 仅服务端经支付 Webhook 或管理员写入，客户端只读，绝不与客户端可写快照混用
+CREATE TABLE IF NOT EXISTS entitlements (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_hash   TEXT NOT NULL,
+  app_id      TEXT NOT NULL,                    -- 具体 appId 或 '*' 表示全站通票
+  sku         TEXT NOT NULL,                    -- 如 '7drops_pack_dunhuang' / 'loongpass_pro'
+  provider    TEXT NOT NULL,                    -- 'paddle' | 'lemonsqueezy' | 'manual'
+  order_ref   TEXT NOT NULL UNIQUE,             -- 第三方订单号，防重复入账
+  status      TEXT NOT NULL DEFAULT 'active',   -- 'active' | 'revoked' | 'expired'
+  expires_at  INTEGER NOT NULL DEFAULT 0,       -- 0 表示永久买断
+  created_at  INTEGER NOT NULL DEFAULT 0,
+  updated_at  INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_entitlements_lookup
+  ON entitlements (user_hash, app_id, status);

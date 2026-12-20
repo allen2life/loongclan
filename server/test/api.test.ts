@@ -549,6 +549,92 @@ async function runTests() {
     assert(json.data?.score === 250, '刷新后的分数应为 250');
   }
 
+  // Test 22: ARCHITECTURE v2.0 — 通配符子域名 CORS 放行（如 7drops.loongclan.xyz）与非法来源拦截
+  {
+    const strictEnv = { ...mockEnv, ALLOWED_ORIGINS: '' };
+    const okRes = await app.request('/health', {
+      headers: { Origin: 'https://7drops.loongclan.xyz' }
+    }, strictEnv);
+    assert(okRes.headers.get('Access-Control-Allow-Origin') === 'https://7drops.loongclan.xyz', '新子域 7drops.loongclan.xyz 必须被通配 CORS 放行');
+
+    const evilRes = await app.request('/health', {
+      headers: { Origin: 'https://evil-loongclan.xyz' }
+    }, strictEnv);
+    assert(!evilRes.headers.get('Access-Control-Allow-Origin'), '伪造相似域名必须被 CORS 拒绝');
+  }
+
+  // Test 23: ARCHITECTURE v2.0 — POST /api/v1/sync/meta 支持从 JSON body 读取 syncToken
+  {
+    const kh = 'meta.post.v2';
+    const h = deriveUserHash(kh);
+    const t = deriveSyncToken(kh);
+    await app.request('/api/v1/sync/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appId: '7drops', userHash: h, syncToken: t, localVersion: 1, payload: { ok: true } })
+    }, mockEnv);
+
+    const postMeta = await app.request('/api/v1/sync/meta', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appId: '7drops', userHash: h, syncToken: t })
+    }, mockEnv);
+    assert(postMeta.status === 200, 'POST /sync/meta 携带 body.syncToken 应返回 200');
+  }
+
+  // Test 24: ARCHITECTURE v2.0 — 防 TOFU 抢注（先交榜未同步快照，攻击者不得凭公开 userHash 伪造 syncToken 抢绑）
+  {
+    const victim = 'tofu.victim.99';
+    const vh = deriveUserHash(victim);
+    const vt = deriveSyncToken(victim);
+    const fakeToken = deriveSyncToken('attacker.fake.00');
+
+    sqlite.exec('DELETE FROM rate_limits');
+    const rankRes = await app.request('/api/v1/rank/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appId: '7drops', boardId: 'daily', period: 'all', userHash: vh, syncToken: vt, nickname: 'Victim', score: 880 })
+    }, mockEnv);
+    assert(rankRes.status === 200, '首次交榜应成功并锁定 identities');
+
+    const hijackSync = await app.request('/api/v1/sync/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appId: '7drops', userHash: vh, syncToken: fakeToken, localVersion: 1, payload: { hacked: true } })
+    }, mockEnv);
+    assert(hijackSync.status === 401, '攻击者用伪造 syncToken 抢绑已有榜单 userHash 的快照必须返回 401');
+  }
+
+  // Test 25: ARCHITECTURE v2.0 — 管理接口 Fail-Closed（未配置 ADMIN_KEY 时强制 503）
+  {
+    const noAdminEnv = { ...mockEnv, ADMIN_KEY: '' };
+    const loginRes = await app.request('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'admin', password: 'loongclan_admin_888' })
+    }, noAdminEnv);
+    assert(loginRes.status === 503, '未配置 ADMIN_KEY 时管理登录必须 Fail-Closed 返回 503');
+  }
+
+  // Test 26: ARCHITECTURE v2.0 — 只读商业化权益查询接口 (/api/v1/entitlements)
+  {
+    const kh = 'pro.buyer.77';
+    const h = deriveUserHash(kh);
+    const emptyRes = await app.request(`/api/v1/entitlements?appId=7drops&userHash=${h}`, {}, mockEnv);
+    assert(emptyRes.status === 200, '无权益用户查询应返回 200');
+    const emptyJson = await emptyRes.json() as any;
+    assert(Array.isArray(emptyJson.data?.skus) && emptyJson.data.skus.length === 0, '未付费用户 skus 应为空数组');
+
+    sqlite.prepare(
+      `INSERT INTO entitlements (user_hash, app_id, sku, provider, order_ref, status, expires_at, created_at, updated_at)
+       VALUES (?, '7drops', '7drops_pack_dunhuang', 'paddle', 'ord_001', 'active', 0, ?, ?)`
+    ).run(h, Date.now(), Date.now());
+
+    const activeRes = await app.request(`/api/v1/entitlements?appId=7drops&userHash=${h}`, {}, mockEnv);
+    const activeJson = await activeRes.json() as any;
+    assert(activeJson.data?.skus?.includes('7drops_pack_dunhuang'), '已入账的永久买断 SKU 应被只读接口返回');
+  }
+
   console.log('───────────────────────────────────────────────────────');
   console.log(`测试完成：${passed} 项通过，${failed} 项失败。`);
   console.log('═══════════════════════════════════════════════════════');

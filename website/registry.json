@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2026-12-19",
+  "brand": {
+    "name": { "en": "LoongClan", "zh": "龙族" },
+    "homeUrl": "https://loongclan.xyz",
+    "apiUrl": "https://api.loongclan.xyz"
+  },
+  "apps": [
+    {
+      "appId": "7drops",
+      "order": 1,
+      "status": "live",
+      "name": { "en": "7Drops", "zh": "拾遗" },
+      "tagline": {
+        "en": "Daily Chinese cultural rare-answer discovery quiz",
+        "zh": "中国文化稀缺答案竞猜与意象推理"
+      },
+      "url": "https://7drops.loongclan.xyz/",
+      "landingUrl": "https://loongclan.xyz/apps/7drops/",
+      "icon": "https://loongclan.xyz/img/logo_loongclan.png"
+    },
+    {
+      "appId": "xiangqi",
+      "order": 2,
+      "status": "live",
+      "name": { "en": "Xiangqi Blast", "zh": "棋阵风暴" },
+      "tagline": {
+        "en": "Chinese Chess tactical puzzles & star-field challenges",
+        "zh": "象棋战术与星宿残局单机策略"
+      },
+      "url": "https://xiangqi.loongclan.xyz/",
+      "landingUrl": "https://loongclan.xyz/apps/xiangqi/",
+      "icon": "https://loongclan.xyz/img/logo_xiangqi_128.jpg"
+    },
+    {
+      "appId": "hp",
+      "order": 3,
+      "status": "live",
+      "name": { "en": "Half-Page Verse", "zh": "半纸诗声" },
+      "tagline": {
+        "en": "Printable classical poetry cards & screen-free audio companion",
+        "zh": "可打印古诗词日课笺与深墨微光声律伴读"
+      },
+      "url": "https://hp.loongclan.xyz/",
+      "landingUrl": "https://loongclan.xyz/apps/hp/",
+      "icon": "https://loongclan.xyz/img/logo_recite.png"
+    },
+    {
+      "appId": "words",
+      "order": 4,
+      "status": "live",
+      "name": { "en": "Shizang & Wenmai", "zh": "诗藏 · 文脉" },
+      "tagline": {
+        "en": "Classical poetry wordcraft & cultural motif connections",
+        "zh": "经典诗词炼字推敲与华夏文化意象连线"
+      },
+      "url": "https://words.loongclan.xyz/",
+      "landingUrl": "https://loongclan.xyz/apps/words/",
+      "icon": "https://loongclan.xyz/img/logo_shizang.svg"
+    }
+  ]
+}

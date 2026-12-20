@@ -4,8 +4,7 @@ import {
   isValidHash,
   isValidKouling,
   deriveSyncToken,
-  verifyKoulingMatch,
-  verifyTokenMatch
+  verifyKoulingMatch
 } from '../auth/kouling.ts';
 import { getClientIp, isValidAppId, isValidBoardId, RateLimiter, flag, num } from '../security/limits.ts';
 
@@ -25,7 +24,6 @@ export const rankRoutes = new Hono<{ Bindings: Bindings }>();
 function getTimeBucket(period: string, date = new Date()): number {
   if (period === 'all') return 0;
 
-  // 转换为北京时间
   const utc = date.getTime() + date.getTimezoneOffset() * 60000;
   const beijingTime = new Date(utc + 3600000 * 8);
 
@@ -139,9 +137,9 @@ rankRoutes.post('/submit', async (c) => {
     return c.json({ code: 403, err_code: 'user_banned', message: '该账号已被限制上榜' }, 403);
   }
 
-  // 防冒充：若用户已在云端绑定快照，校验其 syncToken 是否与快照记录一致
-  const snapshot = await store.getSnapshot(appId, normalizedHash);
-  if (snapshot && snapshot.sync_token && !verifyTokenMatch(snapshot.sync_token, effectiveToken)) {
+  // 防 TOFU 抢注：首次交榜即在 identities 表原子锁定 syncToken，即使尚未同步云端快照
+  const identity = await store.verifyOrBindIdentity(appId, normalizedHash, effectiveToken);
+  if (!identity.ok) {
     return c.json({ code: 401, err_code: 'token_mismatch', message: '鉴权密文与已绑定的云端记录不一致' }, 401);
   }
 
