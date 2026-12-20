@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updatedAt": "2026-12-20T10:55:00Z",
+  "updatedAt": "2026-12-20T12:52:00Z",
   "brand": {
     "name": {
       "en": "LoongClan",
@@ -24,7 +24,7 @@
       },
       "url": "https://7drops.loongclan.xyz/",
       "landingUrl": "https://loongclan.xyz/apps/7drops/",
-      "icon": "https://loongclan.xyz/img/logo_loongclan.png"
+      "icon": "https://loongclan.xyz/img/logo_7drops.svg"
     },
     {
       "appId": "xiangqi",
@@ -88,7 +88,7 @@
       "landingUrl": "https://loongclan.xyz/apps/multichess/",
       "status": "live",
       "order": 5,
-      "icon": "https://multichess.loongclan.xyz/og-card.svg"
+      "icon": "https://loongclan.xyz/img/logo_multichess.svg"
     }
   ]
 }
