@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xiangqi Blast — Free Online Chinese Chess Tactical Puzzle &amp; Endgame Maker | LoongClan</title>
+  <meta name="description" content="Play Xiangqi Blast free online: fast 3-minute Chinese Chess tactical puzzles, custom endgame formation maker, and shareable friend challenges powered by WebAssembly.">
+  <link rel="canonical" href="https://loongclan.xyz/apps/xiangqi/">
+  <link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/xiangqi/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/xiangqi/">
+  <link rel="alternate" hreflang="x-default" href="https://loongclan.xyz/apps/xiangqi/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xiangqi Blast — Free Online Chinese Chess Tactical Puzzle &amp; Endgame Maker | LoongClan">
+  <meta property="og:description" content="Play Xiangqi Blast free online: fast 3-minute Chinese Chess tactical puzzles, custom endgame formation maker, and shareable friend challenges powered by WebAssembly.">
+  <meta property="og:url" content="https://loongclan.xyz/apps/xiangqi/">
+  <meta property="og:image" content="https://loongclan.xyz/img/logo_xiangqi_128.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Xiangqi Blast — Free Online Chinese Chess Tactical Puzzle &amp; Endgame Maker | LoongClan">
+  <meta name="twitter:description" content="Play Xiangqi Blast free online: fast 3-minute Chinese Chess tactical puzzles, custom endgame formation maker, and shareable friend challenges powered by WebAssembly.">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app-page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Xiangqi Blast · 棋阵风暴", "url": "https://xiangqi.loongclan.xyz/", "mainEntityOfPage": "https://loongclan.xyz/apps/xiangqi/", "description": "Play Xiangqi Blast free online: fast 3-minute Chinese Chess tactical puzzles, custom endgame formation maker, and shareable friend challenges powered by WebAssembly.", "applicationCategory": "GameApplication", "operatingSystem": "Web, iOS, Android (PWA)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LoongClan", "url": "https://loongclan.xyz"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Xiangqi Blast free to play online?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs directly in mobile and desktop browsers for free with zero registration."}}, {"@type": "Question", "name": "Does Xiangqi Blast require a fast internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Xiangqi AI engine runs locally in your browser via WebAssembly, so move calculation works offline once loaded."}}, {"@type": "Question", "name": "How do friend challenges work?", "acceptedAnswer": {"@type": "Answer", "text": "After you create and verify a tactical formation, Xiangqi Blast encodes the puzzle into a shareable link and image card that anyone can open directly."}}, {"@type": "Question", "name": "Is it suitable for beginners learning Chinese Chess?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Short 3-minute tactical setups focus on concrete checkmate patterns rather than intimidating 60-move full games."}}, {"@type": "Question", "name": "What is the difference between Xiangqi Blast and MultiChess?", "acceptedAnswer": {"@type": "Answer", "text": "Xiangqi Blast focuses on fast single-player tactics and custom puzzle sharing; MultiChess is for live multi-player team Xiangqi with voice chat."}}]}</script>
+</head>
+<body>
+  <div class="bg-texture" aria-hidden="true"></div>
+  <header class="app-nav">
+    <div class="app-nav-inner">
+      <a class="app-nav-brand" href="/">
+        <img src="/img/logo_loongclan.png" alt="LoongClan" width="28" height="28">
+        <span>LoongClan</span>
+      </a>
+      <nav class="app-nav-links" aria-label="Page navigation">
+        <a href="/#products">All Apps</a>
+        <a href="/zh/apps/xiangqi/">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="app-hero">
+      <div class="app-hero-top">
+        <img class="app-hero-logo" src="/img/logo_xiangqi_128.jpg" alt="Xiangqi Blast · 棋阵风暴" width="68" height="68">
+        <div>
+          <div class="app-pill">● Live · Free Web App</div>
+          <h1>Xiangqi Blast · 棋阵风暴</h1>
+        </div>
+      </div>
+      <p class="app-hero-sub">Xiangqi Blast (棋阵风暴) is a fast-paced Chinese Chess (Xiangqi) tactical puzzle game and interactive endgame creator. Craft a custom formation in one minute, verify it against the local WebAssembly engine, and send a single link for friends to crack.</p>
+      <div class="app-cta-row">
+        <a class="app-btn-primary" id="launch-app-btn" href="https://xiangqi.loongclan.xyz/?utm_source=portal&amp;utm_medium=portal_card" target="_blank" rel="noopener" data-to-app="xiangqi">Play Xiangqi Blast Free ↗</a>
+        <a class="app-btn-ghost" href="/">← Back to LoongClan</a>
+      </div>
+      <div class="app-facts">
+        <span class="app-fact">Free &amp; Browser-Based</span>
+        <span class="app-fact">Local WebAssembly Engine</span>
+        <span class="app-fact">Custom Puzzle Maker</span>
+        <span class="app-fact">3-Minute Tactical Rounds</span>
+      </div>
+    </section>
+
+    <section class="app-sec">
+      <h2>Key Features</h2>
+      <div class="app-grid">
+        <article class="app-card"><h3>One-Minute Endgame Maker</h3><p>Pick a template or freely place Red &amp; Black pieces to design your own Xiangqi tactical challenge and generate a shareable link.</p></article>
+        <article class="app-card"><h3>Instant WebAssembly Engine</h3><p>Powered by a compiled C++ Xiangqi engine running locally inside your browser for zero-latency analysis and crisp tactical responses.</p></article>
+        <article class="app-card"><h3>Shareable Challenge Links</h3><p>Encode your verified board directly into a compact URL—friends click to play immediately without installing anything.</p></article>
+        <article class="app-card"><h3>Cross-Device Cloud Sync</h3><p>Sync your cleared puzzles, stars, and global leaderboard ranks securely via LoongClan V2 zero-plaintext tokens.</p></article>
+      </div>
+    </section>
+
+    <section class="app-sec">
+      <h2>How to Play</h2>
+      <ol class="app-steps">
+        <li><strong>Pick a Formation or Challenge</strong>: Start from curated tactical templates, open a friend's shared puzzle link, or build your own board.</li>
+        <li><strong>Verify Your Solution</strong>: Run a quick trial run against the built-in WebAssembly engine to lock in your star rating.</li>
+        <li><strong>Share to Friends</strong>: Export a visual share card or direct challenge URL so friends can attempt to break your formation.</li>
+        <li><strong>Climb Tactical Ranks</strong>: Compare move counts and star ratings on the unified LoongClan leaderboard.</li>
+      </ol>
+    </section>
+
+    <section class="app-sec app-faq">
+      <h2>Frequently Asked Questions</h2>
+        <details><summary>Is Xiangqi Blast free to play online?</summary><p>Yes. It runs directly in mobile and desktop browsers for free with zero registration.</p></details>
+        <details><summary>Does Xiangqi Blast require a fast internet connection?</summary><p>No. The Xiangqi AI engine runs locally in your browser via WebAssembly, so move calculation works offline once loaded.</p></details>
+        <details><summary>How do friend challenges work?</summary><p>After you create and verify a tactical formation, Xiangqi Blast encodes the puzzle into a shareable link and image card that anyone can open directly.</p></details>
+        <details><summary>Is it suitable for beginners learning Chinese Chess?</summary><p>Yes. Short 3-minute tactical setups focus on concrete checkmate patterns rather than intimidating 60-move full games.</p></details>
+        <details><summary>What is the difference between Xiangqi Blast and MultiChess?</summary><p>Xiangqi Blast focuses on fast single-player tactics and custom puzzle sharing; MultiChess is for live multi-player team Xiangqi with voice chat.</p></details>
+    </section>
+
+    <section class="app-sec">
+      <h2>More from LoongClan</h2>
+      <div class="app-siblings">
+        <a class="app-sibling" href="/apps/7drops/">
+          <img src="/img/logo_7drops.svg" alt="7Drops" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">7Drops · 拾遗</div>
+            <div class="app-sibling-sub">Free &amp; No Login</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/apps/hp/">
+          <img src="/img/logo_recite.png" alt="Half-Page Verse" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">Half-Page Verse · 半纸诗声</div>
+            <div class="app-sibling-sub">Free &amp; Offline-First</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/apps/words/">
+          <img src="/img/logo_shizang.svg" alt="Shizang &amp; Wenmai" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">Shizang &amp; Wenmai · 诗藏 · 文脉</div>
+            <div class="app-sibling-sub">2 Games in 1 PWA</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/apps/multichess/">
+          <img src="/img/logo_multichess.svg" alt="MultiChess" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">MultiChess · Old Friends</div>
+            <div class="app-sibling-sub">Real-Time Team Xiangqi</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© LoongClan · loongclan.xyz</span>
+    <span>
+      <a href="/privacy">Privacy</a> ·
+      <a href="/terms">Terms</a> ·
+      <a href="/llms.txt">llms.txt</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('launch-app-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        try {
+          var payload = JSON.stringify({ from_app: 'portal', to_app: btn.getAttribute('data-to-app'), placement: 'portal_card' });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('https://api.loongclan.xyz/api/v1/track', new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

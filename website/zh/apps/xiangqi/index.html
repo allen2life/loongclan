@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>棋阵风暴 (Xiangqi Blast) — 免费在线中国象棋残局布阵与破阵小游戏 | 龙族 LoongClan</title>
+  <meta name="description" content="免费在线玩「棋阵风暴」：1 分钟亲手摆出象棋残局发给好友来破，内置本地 WebAssembly 象棋引擎，3 分钟一盘快节奏策略破阵体验。">
+  <link rel="canonical" href="https://loongclan.xyz/zh/apps/xiangqi/">
+  <link rel="alternate" hreflang="en" href="https://loongclan.xyz/apps/xiangqi/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://loongclan.xyz/zh/apps/xiangqi/">
+  <link rel="alternate" hreflang="x-default" href="https://loongclan.xyz/apps/xiangqi/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="棋阵风暴 (Xiangqi Blast) — 免费在线中国象棋残局布阵与破阵小游戏 | 龙族 LoongClan">
+  <meta property="og:description" content="免费在线玩「棋阵风暴」：1 分钟亲手摆出象棋残局发给好友来破，内置本地 WebAssembly 象棋引擎，3 分钟一盘快节奏策略破阵体验。">
+  <meta property="og:url" content="https://loongclan.xyz/zh/apps/xiangqi/">
+  <meta property="og:image" content="https://loongclan.xyz/img/logo_xiangqi_128.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="棋阵风暴 (Xiangqi Blast) — 免费在线中国象棋残局布阵与破阵小游戏 | 龙族 LoongClan">
+  <meta name="twitter:description" content="免费在线玩「棋阵风暴」：1 分钟亲手摆出象棋残局发给好友来破，内置本地 WebAssembly 象棋引擎，3 分钟一盘快节奏策略破阵体验。">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app-page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "棋阵风暴 · Xiangqi Blast", "url": "https://xiangqi.loongclan.xyz/", "mainEntityOfPage": "https://loongclan.xyz/zh/apps/xiangqi/", "description": "免费在线玩「棋阵风暴」：1 分钟亲手摆出象棋残局发给好友来破，内置本地 WebAssembly 象棋引擎，3 分钟一盘快节奏策略破阵体验。", "applicationCategory": "GameApplication", "operatingSystem": "Web, iOS, Android (PWA)", "inLanguage": "zh-Hans", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LoongClan", "url": "https://loongclan.xyz"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「棋阵风暴」需要下载安装或注册账号吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。手机和电脑浏览器打开即可免费玩，零广告、免登录。"}}, {"@type": "Question", "name": "没有网络时可以玩吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。象棋引擎通过 WebAssembly 运行在本地浏览器中，首次加载后即可离线对弈。"}}, {"@type": "Question", "name": "为什么我摆的阵要先自己通关才能分享？", "acceptedAnswer": {"@type": "Answer", "text": "这是防无解死局机制：只有作者亲自走通并记录步数，分享给好友的挑战才有公平的星级标尺。"}}, {"@type": "Question", "name": "象棋新手能玩得动吗？", "acceptedAnswer": {"@type": "Answer", "text": "非常适合。每局聚焦 3 分钟左右的局部战术与杀法，比动辄半小时的整盘对弈更轻松上手。"}}, {"@type": "Question", "name": "它和「大家象棋 (MultiChess)」有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "「棋阵风暴」主打单人快节奏残局布阵与异步挑战；「大家象棋」主打多人实时组队投票下整盘象棋并支持队内语音。"}}]}</script>
+</head>
+<body>
+  <div class="bg-texture" aria-hidden="true"></div>
+  <header class="app-nav">
+    <div class="app-nav-inner">
+      <a class="app-nav-brand" href="/zh/">
+        <img src="/img/logo_loongclan.png" alt="LoongClan" width="28" height="28">
+        <span>龙族 · LoongClan</span>
+      </a>
+      <nav class="app-nav-links" aria-label="Page navigation">
+        <a href="/zh/#products">全部应用</a>
+        <a href="/apps/xiangqi/">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="app-hero">
+      <div class="app-hero-top">
+        <img class="app-hero-logo" src="/img/logo_xiangqi_128.jpg" alt="棋阵风暴 · Xiangqi Blast" width="68" height="68">
+        <div>
+          <div class="app-pill">● 已上线 · 免费网页应用</div>
+          <h1>棋阵风暴 · Xiangqi Blast</h1>
+        </div>
+      </div>
+      <p class="app-hero-sub">「棋阵风暴 (Xiangqi Blast)」是一款以中国象棋为内核的快节奏策略破阵与残局布阵网页游戏。你可以一分钟摆出自己的象棋阵型，经本地 WebAssembly 引擎验证通关后，一键发给好友来破阵。</p>
+      <div class="app-cta-row">
+        <a class="app-btn-primary" id="launch-app-btn" href="https://xiangqi.loongclan.xyz/?utm_source=portal&amp;utm_medium=portal_card" target="_blank" rel="noopener" data-to-app="xiangqi">立即免费开玩 棋阵风暴 ↗</a>
+        <a class="app-btn-ghost" href="/zh/">← 返回龙族官网</a>
+      </div>
+      <div class="app-facts">
+        <span class="app-fact">免费免下载</span>
+        <span class="app-fact">本地 WebAssembly 引擎</span>
+        <span class="app-fact">1 分钟残局布阵分享</span>
+        <span class="app-fact">3 分钟快节奏破阵</span>
+      </div>
+    </section>
+
+    <section class="app-sec">
+      <h2>核心特色</h2>
+      <div class="app-grid">
+        <article class="app-card"><h3>你布阵，我来破</h3><p>支持从经典模板微调或自由摆子，亲手设计残局并生成分享卡与直达链接，发微信好友打开即战。</p></article>
+        <article class="app-card"><h3>纯本地 C++ WASM 引擎</h3><p>象棋引擎编译为 WebAssembly 直接在浏览器本地计算，响应零延迟且离线可玩。</p></article>
+        <article class="app-card"><h3>步数与星级校验</h3><p>布阵者必须先自证通关才可分享，防止无解死局，好友破阵后可直接对比步数与星级。</p></article>
+        <article class="app-card"><h3>零明文云同步与榜单</h3><p>接入龙族 V2 统一云同步，无需注册即可跨设备保存战绩并参与排行。</p></article>
+      </div>
+    </section>
+
+    <section class="app-sec">
+      <h2>快速上手</h2>
+      <ol class="app-steps">
+        <li><strong>选阵或自由摆子</strong>：从预设残局模板起步，或点开好友发来的破阵挑战链接。</li>
+        <li><strong>自证通关定星级</strong>：与内置象棋引擎对弈验证阵型可破，锁定作者通关记录。</li>
+        <li><strong>一键分享好友破阵</strong>：生成水墨战绩图或直达链接发给好友，看谁用更少步数破局。</li>
+        <li><strong>反手出题回击</strong>：破阵成功后可立刻反手微调阵型发起回敬挑战。</li>
+      </ol>
+    </section>
+
+    <section class="app-sec app-faq">
+      <h2>常见问题 (FAQ)</h2>
+        <details><summary>「棋阵风暴」需要下载安装或注册账号吗？</summary><p>不需要。手机和电脑浏览器打开即可免费玩，零广告、免登录。</p></details>
+        <details><summary>没有网络时可以玩吗？</summary><p>可以。象棋引擎通过 WebAssembly 运行在本地浏览器中，首次加载后即可离线对弈。</p></details>
+        <details><summary>为什么我摆的阵要先自己通关才能分享？</summary><p>这是防无解死局机制：只有作者亲自走通并记录步数，分享给好友的挑战才有公平的星级标尺。</p></details>
+        <details><summary>象棋新手能玩得动吗？</summary><p>非常适合。每局聚焦 3 分钟左右的局部战术与杀法，比动辄半小时的整盘对弈更轻松上手。</p></details>
+        <details><summary>它和「大家象棋 (MultiChess)」有什么区别？</summary><p>「棋阵风暴」主打单人快节奏残局布阵与异步挑战；「大家象棋」主打多人实时组队投票下整盘象棋并支持队内语音。</p></details>
+    </section>
+
+    <section class="app-sec">
+      <h2>探索更多龙族文化应用</h2>
+      <div class="app-siblings">
+        <a class="app-sibling" href="/zh/apps/7drops/">
+          <img src="/img/logo_7drops.svg" alt="拾遗" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">拾遗 · 7Drops</div>
+            <div class="app-sibling-sub">免费免注册</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/zh/apps/hp/">
+          <img src="/img/logo_recite.png" alt="半纸诗声" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">半纸诗声 · Half-Page Verse</div>
+            <div class="app-sibling-sub">免费免登录</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/zh/apps/words/">
+          <img src="/img/logo_shizang.svg" alt="诗藏 · 文脉" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">诗藏 · 文脉</div>
+            <div class="app-sibling-sub">双玩法合集</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/zh/apps/multichess/">
+          <img src="/img/logo_multichess.svg" alt="大家象棋" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">大家象棋 · 老友版</div>
+            <div class="app-sibling-sub">多人组队实时联机</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© LoongClan · loongclan.xyz</span>
+    <span>
+      <a href="/zh/privacy">隐私政策</a> ·
+      <a href="/zh/terms">服务条款</a> ·
+      <a href="/llms.txt">llms.txt</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('launch-app-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        try {
+          var payload = JSON.stringify({ from_app: 'portal', to_app: btn.getAttribute('data-to-app'), placement: 'portal_card' });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('https://api.loongclan.xyz/api/v1/track', new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
