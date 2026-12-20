@@ -667,6 +667,68 @@ async function runTests() {
     assert(refJson.data?.byRoute?.length === 2, '应按 loong_dock 与 loong_inline 分别聚合');
   }
 
+  // Test 28: 免登录轻量 UGC 棋题广场 (/api/v1/puzzles)
+  {
+    const badPub = await app.request('/api/v1/puzzles', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ payload: 'bad!' })
+    }, mockEnv);
+    assert(badPub.status === 400, '非法 payload 投稿应返回 400');
+
+    const pub1 = await app.request('/api/v1/puzzles', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        app_id: 'xiangqi',
+        title: 'Horse Cannon Trap',
+        author_name: 'Allen',
+        payload: 'AQ4HBwQCAgACAgAEAAQEAgICAgM',
+        board_size: '7x7',
+        max_pieces: 3,
+        max_turns: 2,
+        enemy_count: 4,
+        author_pieces: 3,
+        author_turns: 1,
+        author_score: 420
+      })
+    }, mockEnv);
+    assert(pub1.status === 200, '首次投稿应返回 200');
+    const pub1Json = await pub1.json() as any;
+    const pzId = pub1Json.data?.id;
+    assert(pub1Json.data?.created === true && typeof pzId === 'string' && pzId.startsWith('pz_'), '首次投稿应返回 created=true 与 pz_ 前缀 ID');
+
+    const pubDup = await app.request('/api/v1/puzzles', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        app_id: 'xiangqi',
+        title: 'Duplicate Title',
+        payload: 'AQ4HBwQCAgACAgAEAAQEAgICAgM'
+      })
+    }, mockEnv);
+    const pubDupJson = await pubDup.json() as any;
+    assert(pubDupJson.data?.created === false && pubDupJson.data?.id === pzId, '相同 payload 重复投稿应幂等去重');
+
+    const att1 = await app.request(`/api/v1/puzzles/${pzId}/attempt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ won: true })
+    }, mockEnv);
+    const att2 = await app.request(`/api/v1/puzzles/${pzId}/attempt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ won: false })
+    }, mockEnv);
+    const att2Json = await att2.json() as any;
+    assert(att1.status === 200 && att2.status === 200, '挑战上报应返回 200');
+    assert(att2Json.data?.plays === 2 && att2Json.data?.clears === 1 && att2Json.data?.clear_rate === 50, '挑战 2 次通关 1 次通关率应为 50%');
+
+    const listRes = await app.request('/api/v1/puzzles?app_id=xiangqi&sort=hot&limit=10', {}, mockEnv);
+    const listJson = await listRes.json() as any;
+    assert(listRes.status === 200 && listJson.data?.items?.length === 1 && listJson.data.items[0].id === pzId, '广场列表应返回已投稿棋题与统计');
+  }
+
   console.log('───────────────────────────────────────────────────────');
   console.log(`测试完成：${passed} 项通过，${failed} 项失败。`);
   console.log('═══════════════════════════════════════════════════════');

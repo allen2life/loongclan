@@ -107,3 +107,26 @@ CREATE TABLE IF NOT EXISTS referral_clicks (
 );
 
 CREATE INDEX IF NOT EXISTS idx_referral_day ON referral_clicks (day DESC);
+
+-- 7. 免登录轻量 UGC 棋题广场 (UGC Puzzle Plaza · Route A)
+CREATE TABLE IF NOT EXISTS ugc_puzzles (
+  id TEXT PRIMARY KEY,
+  app_id TEXT NOT NULL DEFAULT 'xiangqi',
+  title TEXT NOT NULL DEFAULT '',
+  author_name TEXT NOT NULL DEFAULT 'Anonymous',
+  payload TEXT NOT NULL,
+  board_size TEXT NOT NULL DEFAULT '7x7',
+  max_pieces INTEGER NOT NULL DEFAULT 2,
+  max_turns INTEGER NOT NULL DEFAULT 1,
+  enemy_count INTEGER NOT NULL DEFAULT 0,
+  author_pieces INTEGER NOT NULL DEFAULT 2,
+  author_turns INTEGER NOT NULL DEFAULT 1,
+  author_score INTEGER NOT NULL DEFAULT 0,
+  plays INTEGER NOT NULL DEFAULT 0,
+  clears INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_ugc_puzzles_app_created ON ugc_puzzles (app_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ugc_puzzles_app_plays ON ugc_puzzles (app_id, plays DESC, clears DESC);
