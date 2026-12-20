@@ -144,3 +144,11 @@ adminRoutes.post('/user/unban', async (c) => {
   await store.unbanUser(userHash);
   return c.json({ code: 0, message: '解封成功' });
 });
+
+// 跨应用导流计数汇总（按天与路由聚合，零隐私）
+adminRoutes.get('/referrals', async (c) => {
+  const days = Number(c.req.query('days')) || 30;
+  const store = new D1Store(c.env.DB);
+  const data = await store.getReferralStats(days);
+  return c.json({ code: 0, data });
+});

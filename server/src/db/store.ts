@@ -572,4 +572,74 @@ export class D1Store {
       totalBanned: bannedCount?.c || 0
     };
   }
+
+  // ── Lightweight Cross-App Referral Counter (Zero-PII) ──
+
+  async recordReferralClick(
+    fromApp: string,
+    toApp: string,
+    placement: string,
+    day?: string
+  ): Promise<void> {
+    const now = Date.now();
+    const d = day || new Date(now).toISOString().slice(0, 10);
+    await this.db
+      .prepare(
+        `INSERT INTO referral_clicks (day, from_app, to_app, placement, clicks, updated_at)
+         VALUES (?, ?, ?, ?, 1, ?)
+         ON CONFLICT(day, from_app, to_app, placement) DO UPDATE SET
+           clicks = clicks + 1,
+           updated_at = excluded.updated_at`
+      )
+      .bind(d, fromApp, toApp, placement, now)
+      .run();
+  }
+
+  async getReferralStats(days = 30): Promise<{
+    days: number;
+    totalClicks: number;
+    byRoute: Array<{ from_app: string; to_app: string; placement: string; clicks: number }>;
+    daily: Array<{ day: string; from_app: string; to_app: string; placement: string; clicks: number }>;
+  }> {
+    const safeDays = Math.min(Math.max(Math.floor(days) || 30, 1), 365);
+    const cutoff = new Date(Date.now() - (safeDays - 1) * 86400_000).toISOString().slice(0, 10);
+
+    const routeRows = await this.db
+      .prepare(
+        `SELECT from_app, to_app, placement, SUM(clicks) AS clicks
+         FROM referral_clicks
+         WHERE day >= ?
+         GROUP BY from_app, to_app, placement
+         ORDER BY clicks DESC, from_app ASC, to_app ASC`
+      )
+      .bind(cutoff)
+      .all<{ from_app: string; to_app: string; placement: string; clicks: number }>();
+
+    const dailyRows = await this.db
+      .prepare(
+        `SELECT day, from_app, to_app, placement, clicks
+         FROM referral_clicks
+         WHERE day >= ?
+         ORDER BY day DESC, clicks DESC
+         LIMIT 200`
+      )
+      .bind(cutoff)
+      .all<{ day: string; from_app: string; to_app: string; placement: string; clicks: number }>();
+
+    const byRoute = (routeRows.results || []).map((r) => ({
+      from_app: r.from_app,
+      to_app: r.to_app,
+      placement: r.placement,
+      clicks: Number(r.clicks) || 0,
+    }));
+    const daily = (dailyRows.results || []).map((r) => ({
+      day: r.day,
+      from_app: r.from_app,
+      to_app: r.to_app,
+      placement: r.placement,
+      clicks: Number(r.clicks) || 0,
+    }));
+    const totalClicks = byRoute.reduce((acc, r) => acc + r.clicks, 0);
+    return { days: safeDays, totalClicks, byRoute, daily };
+  }
 }

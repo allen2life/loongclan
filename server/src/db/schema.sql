@@ -93,3 +93,17 @@ CREATE TABLE IF NOT EXISTS entitlements (
 
 CREATE INDEX IF NOT EXISTS idx_entitlements_lookup
   ON entitlements (user_hash, app_id, status);
+
+-- 6. 轻量跨应用导流聚合计数 (Referral Clicks · Zero-PII)
+-- 仅按天聚合 from_app -> to_app + placement，不记录 IP/UA/用户身份
+CREATE TABLE IF NOT EXISTS referral_clicks (
+  day        TEXT NOT NULL,
+  from_app   TEXT NOT NULL,
+  to_app     TEXT NOT NULL,
+  placement  TEXT NOT NULL,
+  clicks     INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, from_app, to_app, placement)
+);
+
+CREATE INDEX IF NOT EXISTS idx_referral_day ON referral_clicks (day DESC);
