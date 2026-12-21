@@ -130,7 +130,7 @@
         const href = escapeHtml(withUtm(app.url, CURRENT_APP_ID, 'loong_dock'));
         const icon = escapeHtml(app.icon || 'https://loongclan.xyz/img/logo_loongclan.png');
         return `
-          <a class="item" href="${href}" data-to-app="${escapeHtml(app.id || '')}" target="_blank" rel="noopener">
+          <a class="item" href="${href}" data-to-app="${escapeHtml(app.appId || app.id || '')}" target="_blank" rel="noopener">
             <img class="icon" src="${icon}" alt="${name}" width="36" height="36" loading="lazy" />
             <div class="meta">
               <div class="name">${name}</div>
@@ -293,7 +293,7 @@
     for (const app of siblings) {
       const a = document.createElement('a');
       a.href = withUtm(app.url, excludeId, 'loong_inline');
-      a.addEventListener('click', () => sendTrack(excludeId || 'portal', app.id || 'portal', 'loong_inline'));
+      a.addEventListener('click', () => sendTrack(excludeId || 'portal', app.appId || app.id || 'portal', 'loong_inline'));
       a.target = '_blank';
       a.rel = 'noopener';
       a.style.cssText =
