@@ -1,7 +1,18 @@
 /**
  * LoongClan Cross-App Dock (https://loongclan.xyz/js/dock.js)
  * Zero-dependency, Shadow DOM isolated cross-app launcher driven by /registry.json.
- * Usage: <script src="https://loongclan.xyz/js/dock.js" data-app-id="7drops" defer></script>
+ * Usage:
+ *   <script src="https://loongclan.xyz/js/dock.js" data-app-id="7drops" defer></script>
+ *   <script src="https://loongclan.xyz/js/dock.js" data-app-id="hp" data-floating="false" defer></script>
+ *
+ * Host API (window.LoongDock):
+ *   - loadApps(): Promise<App[]>
+ *   - renderInline(container, options?)
+ *   - open(options?): Promise<void>   // options: { placement?: 'top' | 'bottom' }
+ *   - close(): void
+ *   - toggle(options?): Promise<void>
+ *   - isOpen(): boolean
+ *   - setVisible(visible: boolean): void
  */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -109,10 +120,15 @@
       .replace(/"/g, '&quot;');
   }
 
-  function mountFloatingDock(apps) {
+  let dockController = null;
+  let desiredVisible = true;
+  let lastOpenTs = 0;
+
+  function mountDock(apps) {
+    if (dockController) return dockController;
     const siblings = filterSiblings(apps, CURRENT_APP_ID);
-    if (!siblings.length) return;
-    if (document.getElementById('loong-dock-host')) return;
+    if (!siblings.length) return null;
+    if (document.getElementById('loong-dock-host')) return dockController;
 
     const zh = isZh();
     const host = document.createElement('div');
@@ -153,6 +169,21 @@
           z-index: 9999;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
           color: #F4EFE3;
+        }
+        .wrap.hidden { display: none !important; }
+        .wrap.no-fab { pointer-events: none; }
+        .wrap.no-fab .panel.open { pointer-events: auto; }
+        .wrap.no-fab .fab { display: none; }
+        .wrap.no-fab .panel {
+          bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+        }
+        .wrap.placement-top {
+          top: 64px;
+          bottom: auto;
+        }
+        .wrap.placement-top .panel {
+          top: 0;
+          bottom: auto;
         }
         .fab {
           display: inline-flex;
@@ -224,7 +255,7 @@
         .foot a { font-size: 11px; color: #C9A86A; text-decoration: none; }
         .foot a:hover { text-decoration: underline; }
       </style>
-      <div class="wrap">
+      <div class="wrap${HIDE_FLOATING ? ' no-fab' : ''}">
         <div class="panel" role="dialog" aria-label="${zh ? '龙族文化应用矩阵' : 'LoongClan Apps'}">
           <div class="head">
             <span class="title">${zh ? '龙族文化应用矩阵' : 'LoongClan Apps'}</span>
@@ -242,13 +273,32 @@
       </div>
     `;
 
+    const wrap = shadow.querySelector('.wrap');
     const fab = shadow.querySelector('.fab');
     const panel = shadow.querySelector('.panel');
     const closeBtn = shadow.querySelector('.close');
 
-    function setOpen(open) {
+    function setOpen(open, opts) {
+      if (open) {
+        lastOpenTs = Date.now();
+        const placement = opts && opts.placement;
+        wrap.classList.toggle('placement-top', placement === 'top');
+        wrap.classList.remove('hidden');
+      }
       panel.classList.toggle('open', open);
       fab.setAttribute('aria-expanded', String(open));
+    }
+
+    function setVisible(visible) {
+      desiredVisible = Boolean(visible);
+      if (!desiredVisible) {
+        setOpen(false);
+      }
+      wrap.classList.toggle('hidden', !desiredVisible);
+    }
+
+    if (!desiredVisible) {
+      wrap.classList.add('hidden');
     }
 
     fab.addEventListener('click', (e) => {
@@ -261,11 +311,50 @@
       if (link) sendTrack(CURRENT_APP_ID || 'portal', link.getAttribute('data-to-app'), 'loong_dock');
     });
     document.addEventListener('click', (e) => {
+      if (Date.now() - lastOpenTs < 60) return;
       if (!host.contains(e.target)) setOpen(false);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') setOpen(false);
     });
+
+    dockController = {
+      open: (opts) => setOpen(true, opts),
+      close: () => setOpen(false),
+      toggle: (opts) => setOpen(!panel.classList.contains('open'), opts),
+      isOpen: () => panel.classList.contains('open'),
+      setVisible,
+    };
+    return dockController;
+  }
+
+  async function ensureMounted() {
+    if (dockController) return dockController;
+    const apps = await loadApps();
+    return mountDock(apps);
+  }
+
+  async function open(opts) {
+    const ctrl = await ensureMounted();
+    if (ctrl) ctrl.open(opts);
+  }
+
+  function close() {
+    if (dockController) dockController.close();
+  }
+
+  async function toggle(opts) {
+    const ctrl = await ensureMounted();
+    if (ctrl) ctrl.toggle(opts);
+  }
+
+  function isOpen() {
+    return Boolean(dockController && dockController.isOpen());
+  }
+
+  function setVisible(visible) {
+    desiredVisible = Boolean(visible);
+    if (dockController) dockController.setVisible(desiredVisible);
   }
 
   async function renderInline(container, options) {
@@ -308,14 +397,12 @@
     container.appendChild(outer);
   }
 
-  window.LoongDock = { loadApps, renderInline };
+  window.LoongDock = { loadApps, renderInline, open, close, toggle, isOpen, setVisible };
 
-  if (!HIDE_FLOATING) {
-    const boot = () => loadApps().then(mountFloatingDock);
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', boot);
-    } else {
-      boot();
-    }
+  const boot = () => loadApps().then(mountDock);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
