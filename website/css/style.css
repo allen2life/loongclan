@@ -36,6 +36,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -282,7 +285,7 @@ body {
 /* Pillars / Philosophy Grid */
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 24px;
 }
 
@@ -321,7 +324,7 @@ body {
 /* Products Grid */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 28px;
 }
 
@@ -541,6 +544,7 @@ body {
 
 .pass-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin-bottom: 20px;
@@ -646,8 +650,9 @@ footer a:hover {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
+  gap: 12px 20px;
   margin-bottom: 20px;
 }
 
@@ -678,7 +683,16 @@ footer a:hover {
     display: none;
   }
   .header-nav.nav-open { display: flex; }
-  .pass-input { width: 90px; font-size: 0.95rem; }
+  .header-inner { padding: 0 16px; }
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .section { padding-left: 16px; padding-right: 16px; }
+  .product-card { padding: 24px 20px; }
+  .pass-tool-box { padding: 24px 16px; }
+  .pass-input-row { gap: 6px; width: 100%; }
+  .pass-input { width: 0; flex: 1 1 0; min-width: 0; padding: 10px 6px; font-size: 0.9rem; }
+  .pass-dot { font-size: 1.2rem; flex-shrink: 0; }
+  .pass-eye-btn { flex-shrink: 0; padding: 8px; }
+  .pass-display-box { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
 }
 
 .product-actions {
