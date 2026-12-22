@@ -6,10 +6,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const navMenu = document.getElementById('header-nav');
 
   if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener('click', () => {
+    const closeNav = () => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      navMenu.classList.remove('nav-open');
+    };
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
       toggleBtn.setAttribute('aria-expanded', String(!expanded));
       navMenu.classList.toggle('nav-open');
+    });
+
+    navMenu.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('a')) {
+        closeNav();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('nav-open') && !navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeNav();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('nav-open')) {
+        closeNav();
+      }
     });
   }
 
