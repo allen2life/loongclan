@@ -9,7 +9,7 @@
   - Guide (EN): https://loongclan.xyz/apps/7drops/
   - Guide (ZH): https://loongclan.xyz/zh/apps/7drops/
 
-- **Xiangqi Blast (棋阵风暴)**: Fast-paced Chinese Chess (Xiangqi) tactical puzzle game and 1-minute custom endgame maker powered by a local C++ WebAssembly engine. (English & Chinese)
+- **XiangqiBlast (龙魂象棋)**: Fast-paced Chinese Chess (Xiangqi) tactical puzzle game and 1-minute custom endgame maker powered by a local C++ WebAssembly engine. (English & Chinese)
   - Play: https://xiangqi.loongclan.xyz/
   - Guide (EN): https://loongclan.xyz/apps/xiangqi/
   - Guide (ZH): https://loongclan.xyz/zh/apps/xiangqi/

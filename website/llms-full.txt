@@ -15,7 +15,7 @@
 2. **Offline-First PWA**: Core single-player apps cache assets and content locally so users can play on flights, commutes, or offline devices.
 3. **Zero-Login by Default**: Players start immediately without creating an account, email, or password.
 4. **Optional 3-Part Passphrase Sync (SPEC_IDENTITY v1.1.0)**: Users who want to sync progress across devices enter a local `part1.part2.part3` passphrase. Dual SHA-256 hashes (`UserHash` for public leaderboards and `SyncToken` for private auth) are derived entirely in the browser; plaintext passphrases are never transmitted or stored on servers.
-5. **Bilingual Flagships + Dedicated Chinese Heritage Tools**: Flagship games (`7Drops`, `Xiangqi Blast`, `MultiChess`) support full English and Chinese interfaces, while classical poetry tools (`Shizang & Wenmai`, `Half-Page Verse`) focus on authentic Chinese literary content.
+5. **Bilingual Flagships + Dedicated Chinese Heritage Tools**: Flagship games (`7Drops`, `XiangqiBlast`, `MultiChess`) support full English and Chinese interfaces, while classical poetry tools (`Shizang & Wenmai`, `Half-Page Verse`) focus on authentic Chinese literary content.
 
 ---
 
@@ -31,16 +31,16 @@
 - **Sharing & Viral Loop**: Generates spoiler-free daily result share cards with direct challenge links (`?mode=daily&ref=daily_share_card`).
 - **Best For**: Fans of Wordle, Connections, daily trivia games, Chinese language learners, and anyone wanting a 3-minute daily dose of Chinese culture.
 
-## 2. Xiangqi Blast (棋阵风暴) — Tactical Chinese Chess Puzzle & Endgame Maker
+## 2. XiangqiBlast (龙魂象棋) — Tactical Chinese Chess Puzzle & Endgame Maker
 
 - **Live URL**: https://xiangqi.loongclan.xyz/
-- **Maker Mode URL**: https://xiangqi.loongclan.xyz/maker/
+- **Maker Mode URL**: https://xiangqi.loongclan.xyz/?mode=maker
 - **Guide & FAQ (EN)**: https://loongclan.xyz/apps/xiangqi/
 - **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/xiangqi/
 - **Xiangqi Rules for Chess Players**: https://loongclan.xyz/guides/xiangqi-for-chess-players/
 - **Languages**: Full English & Chinese toggle.
 - **Category**: Strategy / Tactical Puzzle / Chinese Chess (Xiangqi) PWA
-- **What It Does**: A fast-paced solo tactical puzzle game based on Chinese Chess (Xiangqi) pieces and rules. Players deploy pieces, trigger chain combos, collect Loong Souls, and conquer 108 star stages, daily challenges, and endless runs. Includes a built-in 1-minute Puzzle Maker ("Set the Trap") where users design custom Xiangqi endgames and share them as direct URL challenges (`?p=` / `?p=&r=`).
+- **What It Does**: A fast-paced solo tactical puzzle game based on Chinese Chess (Xiangqi) pieces and rules. Players deploy pieces, trigger chain combos, collect Loong Souls, and conquer 20 curated tactical stages, daily challenges, endless runs, and 12 official puzzle plaza stages. Includes a built-in 1-minute Puzzle Maker ("Set the Trap") where users design custom Xiangqi endgames and share them as direct URL challenges (`?p=` / `?p=&r=`).
 - **Technical Highlight**: Powered by a local C++ Xiangqi engine compiled to WebAssembly (`xiangqiblast-engine.wasm`) running 100% client-side with zero server latency.
 - **Best For**: Chess and Xiangqi enthusiasts, puzzle game players, and indie/WASM game fans.
 
@@ -93,10 +93,10 @@
 A: No. All five apps are free, ad-free, and playable immediately without creating an account.
 
 **Q: Which LoongClan games support English?**
-A: 7Drops, Xiangqi Blast, and MultiChess all offer full English and Chinese interfaces. Shizang & Wenmai and Half-Page Verse are designed around Chinese-language classical poetry.
+A: 7Drops, XiangqiBlast, and MultiChess all offer full English and Chinese interfaces. Shizang & Wenmai and Half-Page Verse are designed around Chinese-language classical poetry.
 
 **Q: Do LoongClan apps work offline on mobile?**
-A: Yes. 7Drops, Xiangqi Blast, Shizang & Wenmai, and Half-Page Verse are Progressive Web Apps (PWAs) that run locally in your mobile browser and support offline play after initial load. MultiChess requires an internet connection for real-time multiplayer rooms.
+A: Yes. 7Drops, XiangqiBlast, Shizang & Wenmai, and Half-Page Verse are Progressive Web Apps (PWAs) that run locally in your mobile browser and support offline play after initial load. MultiChess requires an internet connection for real-time multiplayer rooms.
 
 **Q: How does cross-device sync work without an account?**
 A: LoongClan uses an optional 3-part passphrase (`part1.part2.part3`). Your browser hashes it locally via SHA-256 into a public `UserHash` and a private `SyncToken`. Plaintext passphrases never leave your device.
