@@ -30,6 +30,12 @@
   - Guide (EN): https://loongclan.xyz/apps/hp/
   - Guide (ZH): https://loongclan.xyz/zh/apps/hp/
 
+## Guides
+
+- Xiangqi Rules & Endgame Tactics for Western Chess Players: https://loongclan.xyz/guides/xiangqi-for-chess-players/
+- Best Free Daily Games to Learn Chinese Culture: https://loongclan.xyz/guides/daily-chinese-culture-games/
+- Best Free Offline PWA Board & Puzzle Games: https://loongclan.xyz/guides/offline-browser-board-games/
+
 ## Ecosystem & Architecture
 
 - Portal (EN): https://loongclan.xyz/

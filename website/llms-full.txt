@@ -81,6 +81,12 @@
 
 ---
 
+## Guides & Reference Articles
+
+- **Xiangqi Rules & Endgame Tactics for Western Chess Players**: https://loongclan.xyz/guides/xiangqi-for-chess-players/
+- **Best Free Daily Games to Learn Chinese Culture**: https://loongclan.xyz/guides/daily-chinese-culture-games/
+- **Best Free Offline PWA Board & Puzzle Games for Flights and Commutes**: https://loongclan.xyz/guides/offline-browser-board-games/
+
 ## Frequently Asked Questions
 
 **Q: Do I need to register or pay to play LoongClan games?**

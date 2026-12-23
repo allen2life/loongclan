@@ -116,6 +116,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://loongclan.xyz/guides/daily-chinese-culture-games/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://loongclan.xyz/guides/offline-browser-board-games/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://7drops.loongclan.xyz/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
