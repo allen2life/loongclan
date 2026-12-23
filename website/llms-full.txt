@@ -75,7 +75,7 @@
 - **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/hp/
 - **Languages**: Chinese.
 - **Category**: Education / Family Study PWA
-- **What It Does**: A paper-first classical poetry learning companion for K-12 students and parents. Generates two-halves A4 printable sheets (poetry card on one half, illustration and calligraphy grid on the other) paired with a dim-ink, screen-free 3-stage audio recitation mode and daily study log.
+- **What It Does**: A paper-first classical poetry learning companion for elementary students (Grades 1–6) and parents. Features 84 essential Grades 1–6 Chinese classical poems with full companion audio (with higher grades expanding), generating two-halves A4 printable sheets (poetry card on one half, illustration and calligraphy grid on the other) paired with a dim-ink, screen-free 3-stage audio recitation mode and daily study log.
 - **Best For**: Chinese-speaking families and parents looking for a screen-free way to help children memorize and practice classical Chinese poetry.
 
 ---
