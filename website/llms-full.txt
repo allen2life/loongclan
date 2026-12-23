@@ -37,6 +37,7 @@
 - **Maker Mode URL**: https://xiangqi.loongclan.xyz/maker/
 - **Guide & FAQ (EN)**: https://loongclan.xyz/apps/xiangqi/
 - **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/xiangqi/
+- **Xiangqi Rules for Chess Players**: https://loongclan.xyz/guides/xiangqi-for-chess-players/
 - **Languages**: Full English & Chinese toggle.
 - **Category**: Strategy / Tactical Puzzle / Chinese Chess (Xiangqi) PWA
 - **What It Does**: A fast-paced solo tactical puzzle game based on Chinese Chess (Xiangqi) pieces and rules. Players deploy pieces, trigger chain combos, collect Loong Souls, and conquer 108 star stages, daily challenges, and endless runs. Includes a built-in 1-minute Puzzle Maker ("Set the Trap") where users design custom Xiangqi endgames and share them as direct URL challenges (`?p=` / `?p=&r=`).

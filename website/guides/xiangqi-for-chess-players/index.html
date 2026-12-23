@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xiangqi Rules &amp; Endgame Tactics for Western Chess Players | LoongClan</title>
+  <meta name="description" content="Learn Chinese Chess (Xiangqi) in 5 minutes if you already play Western Chess. Piece translation table, the Cannon and Flying General rules, 3 classic checkmate patterns, and free offline WASM puzzles.">
+  <link rel="canonical" href="https://loongclan.xyz/guides/xiangqi-for-chess-players/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Xiangqi Rules &amp; Endgame Tactics for Western Chess Players">
+  <meta property="og:description" content="Already know Western Chess? Learn Xiangqi piece moves, the Cannon jump, the Flying General rule, and 3 classic checkmates—then practice free offline puzzles.">
+  <meta property="og:url" content="https://loongclan.xyz/guides/xiangqi-for-chess-players/">
+  <meta property="og:image" content="https://xiangqi.loongclan.xyz/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xiangqi Rules &amp; Endgame Tactics for Western Chess Players">
+  <meta name="twitter:description" content="Learn Chinese Chess (Xiangqi) in 5 minutes from a Western Chess perspective, with 3 classic checkmate patterns and free browser puzzles.">
+  <meta name="twitter:image" content="https://xiangqi.loongclan.xyz/og-card.jpg">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/app-page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <style>
+    .guide-tldr {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0 24px;
+      line-height: 1.7;
+      color: var(--color-text, #ece7dc);
+    }
+    .guide-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+    }
+    .guide-table th,
+    .guide-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .guide-table th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--color-gold, #e5c063);
+      font-weight: 600;
+    }
+    .guide-table tr:last-child td {
+      border-bottom: none;
+    }
+    .guide-prose p {
+      color: var(--color-text-dim, #b9c0cc);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .guide-prose strong {
+      color: var(--color-text, #f4efe6);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Xiangqi Rules & Endgame Tactics for Western Chess Players",
+    "description": "Learn Chinese Chess (Xiangqi) in 5 minutes if you already play Western Chess, including piece equivalents, the Cannon and Flying General rules, and 3 classic checkmate patterns.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "LoongClan",
+      "url": "https://loongclan.xyz/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "LoongClan",
+      "url": "https://loongclan.xyz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://loongclan.xyz/img/logo_loongclan.png"
+      }
+    },
+    "mainEntityOfPage": "https://loongclan.xyz/guides/xiangqi-for-chess-players/",
+    "image": "https://xiangqi.loongclan.xyz/og-card.jpg"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the Cannon (Pao) capture in Xiangqi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Cannon moves orthogonally any number of unobstructed intersections just like a Rook, but to capture an enemy piece it must jump over exactly one intervening piece (friendly or enemy), called the screen or mount."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Flying General rule in Chinese Chess?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The two Generals (Kings) can never face each other directly on the same open file with no pieces between them. This turns your own General into a long-range attacking piece during endgames."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is stalemate a draw in Xiangqi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Unlike Western Chess, stalemate is a loss for the player who has no legal moves in Xiangqi. Delivering stalemate wins the game."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I practice Xiangqi tactical puzzles offline in a browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can play Xiangqi Blast free at xiangqi.loongclan.xyz with zero login. It runs a compiled C++ WebAssembly engine locally in your browser and includes 108 tactical stages plus a 1-minute custom endgame maker."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-texture" aria-hidden="true"></div>
+  <header class="app-nav">
+    <div class="app-nav-inner">
+      <a class="app-nav-brand" href="/">
+        <img src="/img/logo_loongclan.png" alt="LoongClan" width="28" height="28">
+        <span>LoongClan</span>
+      </a>
+      <nav class="app-nav-links" aria-label="Page navigation">
+        <a href="/apps/xiangqi/">Xiangqi Blast</a>
+        <a href="/#products">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="app-hero">
+      <div class="app-pill">● Tactical Guide · 5-Minute Read</div>
+      <h1>Xiangqi Rules &amp; Endgame Tactics for Western Chess Players</h1>
+      <div class="guide-tldr">
+        <strong>Short Answer:</strong> If you already know Western Chess, you already know 70% of Chinese Chess (Xiangqi). Pieces sit on line <em>intersections</em> instead of squares, there is no Queen, the Chariot moves like a Rook, and two signature mechanics—the jumping <strong>Cannon (炮)</strong> and the <strong>Flying General</strong> rule—create faster, sharper checkmates with fewer draws.
+      </div>
+      <div class="app-cta-row">
+        <a class="app-btn-primary" href="https://xiangqi.loongclan.xyz/?utm_source=portal&amp;utm_medium=guide_xiangqi" target="_blank" rel="noopener">Practice Free WASM Puzzles ↗</a>
+        <a class="app-btn-ghost" href="https://xiangqi.loongclan.xyz/maker/" target="_blank" rel="noopener">Try 1-Minute Endgame Maker ↗</a>
+      </div>
+    </section>
+
+    <section class="app-sec guide-prose">
+      <h2>1. Piece Translation: Western Chess to Xiangqi</h2>
+      <p>Xiangqi is played on a 9×10 grid of intersections divided in the middle by a horizontal River (楚河 · 汉界). Red always moves first. Here is how each piece maps to what you already know:</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Xiangqi Piece</th>
+              <th>Closest Chess Equivalent</th>
+              <th>How It Moves &amp; Key Twist</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>General (帅 / 将)</strong></td>
+              <td>King</td>
+              <td>1 step orthogonally inside the 3×3 Palace. Cannot face the enemy General on an open file.</td>
+            </tr>
+            <tr>
+              <td><strong>Chariot (车)</strong></td>
+              <td>Rook</td>
+              <td>Identical to a Western Rook. The strongest piece on the board (worth ~9 points).</td>
+            </tr>
+            <tr>
+              <td><strong>Cannon (炮 / 砲)</strong></td>
+              <td>Unique to Xiangqi</td>
+              <td>Slides like a Rook when moving, but <strong>must jump over exactly 1 piece</strong> to capture.</td>
+            </tr>
+            <tr>
+              <td><strong>Horse (马)</strong></td>
+              <td>Knight</td>
+              <td>Moves 1 step orthogonally then 1 step diagonally—but <strong>can be blocked</strong> if a piece sits on that first orthogonal point.</td>
+            </tr>
+            <tr>
+              <td><strong>Elephant (相 / 象)</strong></td>
+              <td>Defensive Bishop</td>
+              <td>Moves exactly 2 steps diagonally (blocked if midpoint is occupied) and <strong>cannot cross the River</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Advisor (仕 / 士)</strong></td>
+              <td>Palace Guard</td>
+              <td>Moves 1 step diagonally and stays strictly inside the 3×3 Palace to shield the General.</td>
+            </tr>
+            <tr>
+              <td><strong>Soldier (兵 / 卒)</strong></td>
+              <td>Pawn</td>
+              <td>1 step forward before the River; after crossing the River, moves 1 step forward or sideways (never backward, no promotion).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="app-sec guide-prose">
+      <h2>2. Five Rules That Surprise Western Chess Players</h2>
+      <ol class="app-steps">
+        <li><strong>Pieces Live on Intersections</strong>: Like Go, pieces sit where grid lines cross (9 files × 10 ranks), not inside the boxes.</li>
+        <li><strong>The Cannon Needs a Screen</strong>: A Cannon cannot capture an adjacent piece on an empty line—it needs one intervening piece (yours or your opponent's) as a launchpad. Removing or sliding that screen creates devastating discovered checks.</li>
+        <li><strong>Horses Can Be Hobbled</strong>: Unlike a Western Knight, a Xiangqi Horse does not teleport. Any piece sitting directly adjacent to the Horse in the direction of its first step blocks both L-shaped landings on that side.</li>
+        <li><strong>The Flying General Rule</strong>: The two Generals may never stare at each other down an unobstructed file. In endgames, your own General acts like a vertical laser that pins defenders and restricts the enemy King's escape squares.</li>
+        <li><strong>Stalemate Is a Win, Not a Draw</strong>: If your opponent has no legal moves on their turn—even if not in check—you win immediately.</li>
+      </ol>
+    </section>
+
+    <section class="app-sec">
+      <h2>3. Three Classic Endgame Checkmates to Know First</h2>
+      <div class="app-grid">
+        <article class="app-card">
+          <h3>Double Cannon (重炮)</h3>
+          <p>Stack two Cannons on the same file or rank aimed at the enemy General. The front Cannon acts as the screen for the back Cannon, delivering checkmate when the General has no lateral escape or blocker.</p>
+        </article>
+        <article class="app-card">
+          <h3>Iron Bolt (铁门栓)</h3>
+          <p>Place a central Cannon directly aligned with the enemy General (using an Advisor or piece as a screen) so the General is pinned to the center file, while a Chariot slides to the back rank—assisted by your own General via the Flying General rule.</p>
+        </article>
+        <article class="app-card">
+          <h3>Horse Behind Cannon (马后炮)</h3>
+          <p>Position a Horse two files away checking or controlling the General's escape points while a Cannon sits directly behind the Horse on the same line, using the Horse as its firing screen.</p>
+        </article>
+        <article class="app-card">
+          <h3>Practice in 60 Seconds</h3>
+          <p>Instead of grinding 60-move full games, practice these exact patterns in <a href="https://xiangqi.loongclan.xyz/" target="_blank" rel="noopener">Xiangqi Blast</a> (108 solo tactical stages + local C++ WASM engine) or play team games with friends on <a href="https://multichess.loongclan.xyz/" target="_blank" rel="noopener">MultiChess</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="app-sec app-faq">
+      <h2>Frequently Asked Questions</h2>
+      <details><summary>How does the Cannon (Pao) capture in Xiangqi?</summary><p>The Cannon moves orthogonally any number of unobstructed intersections just like a Rook, but to capture an enemy piece it must jump over exactly one intervening piece (friendly or enemy), called the screen or mount.</p></details>
+      <details><summary>What is the Flying General rule in Chinese Chess?</summary><p>The two Generals (Kings) can never face each other directly on the same open file with no pieces between them. This turns your own General into a long-range attacking piece during endgames.</p></details>
+      <details><summary>Is stalemate a draw in Xiangqi?</summary><p>No. Unlike Western Chess, stalemate is a loss for the player who has no legal moves in Xiangqi. Delivering stalemate wins the game.</p></details>
+      <details><summary>Where can I practice Xiangqi tactical puzzles offline in a browser?</summary><p>You can play Xiangqi Blast free at <a href="https://xiangqi.loongclan.xyz/" target="_blank" rel="noopener">xiangqi.loongclan.xyz</a> with zero login. It runs a compiled C++ WebAssembly engine locally in your browser and includes 108 tactical stages plus a 1-minute custom endgame maker.</p></details>
+    </section>
+
+    <section class="app-sec">
+      <h2>Explore LoongClan Apps</h2>
+      <div class="app-siblings">
+        <a class="app-sibling" href="/apps/xiangqi/">
+          <img src="/img/logo_xiangqi_128.jpg" alt="Xiangqi Blast" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">Xiangqi Blast · 棋阵风暴</div>
+            <div class="app-sibling-sub">C++ WASM Puzzles &amp; Maker</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/apps/multichess/">
+          <img src="/img/logo_multichess.svg" alt="MultiChess" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">MultiChess · 大家象棋</div>
+            <div class="app-sibling-sub">Team Voting &amp; AI Bot Fill</div>
+          </div>
+        </a>
+        <a class="app-sibling" href="/apps/7drops/">
+          <img src="/img/logo_7drops.svg" alt="7Drops" width="38" height="38" loading="lazy">
+          <div>
+            <div class="app-sibling-name">7Drops · 拾遗</div>
+            <div class="app-sibling-sub">Daily Chinese Culture Trivia</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 <a href="/">LoongClan (loongclan.xyz)</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+  </footer>
+</body>
+</html>
