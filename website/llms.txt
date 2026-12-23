@@ -13,6 +13,7 @@
   - Play: https://xiangqi.loongclan.xyz/
   - Guide (EN): https://loongclan.xyz/apps/xiangqi/
   - Guide (ZH): https://loongclan.xyz/zh/apps/xiangqi/
+  - Rules for Western Chess Players: https://loongclan.xyz/guides/xiangqi-for-chess-players/
 
 - **MultiChess · Old Friends (大家象棋 · 老友版)**: Real-time multiplayer team Chinese Chess with collaborative move voting, AI bot seat fill, tactical decision tokens, team voice messages, and large-print accessibility. (English & Chinese)
   - Play: https://multichess.loongclan.xyz/

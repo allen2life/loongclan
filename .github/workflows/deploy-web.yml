@@ -36,3 +36,31 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy website --project-name=loongclan --branch main
+
+      - name: Notify IndexNow (Bing & AI Search)
+        continue-on-error: true
+        run: |
+          curl -sS -o /tmp/indexnow.out -w "IndexNow HTTP %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "loongclan.xyz",
+              "key": "8a7c4e19b3f24d6a9e5c1f8b2d7a4036",
+              "keyLocation": "https://loongclan.xyz/8a7c4e19b3f24d6a9e5c1f8b2d7a4036.txt",
+              "urlList": [
+                "https://loongclan.xyz/",
+                "https://loongclan.xyz/zh/",
+                "https://loongclan.xyz/apps/7drops/",
+                "https://loongclan.xyz/zh/apps/7drops/",
+                "https://loongclan.xyz/apps/xiangqi/",
+                "https://loongclan.xyz/zh/apps/xiangqi/",
+                "https://loongclan.xyz/apps/multichess/",
+                "https://loongclan.xyz/zh/apps/multichess/",
+                "https://loongclan.xyz/apps/words/",
+                "https://loongclan.xyz/zh/apps/words/",
+                "https://loongclan.xyz/apps/hp/",
+                "https://loongclan.xyz/zh/apps/hp/",
+                "https://loongclan.xyz/guides/xiangqi-for-chess-players/"
+              ]
+            }'
+          cat /tmp/indexnow.out || true
