@@ -4,35 +4,36 @@
 
 ## Live Applications
 
-- **7Drops (拾遗)**: Daily Chinese cultural rare-answer discovery & reasoning game across poetry, idioms, history, and heritage.
+- **7Drops (拾遗)**: Daily Chinese cultural rare-answer discovery & reasoning game across poetry, idioms, history, and heritage. (English & Chinese)
   - Play: https://7drops.loongclan.xyz/
   - Guide (EN): https://loongclan.xyz/apps/7drops/
   - Guide (ZH): https://loongclan.xyz/zh/apps/7drops/
 
-- **Xiangqi Blast (棋阵风暴)**: Fast-paced Chinese Chess (Xiangqi) tactical puzzle game and 1-minute custom endgame maker powered by a local WebAssembly engine.
+- **Xiangqi Blast (棋阵风暴)**: Fast-paced Chinese Chess (Xiangqi) tactical puzzle game and 1-minute custom endgame maker powered by a local C++ WebAssembly engine. (English & Chinese)
   - Play: https://xiangqi.loongclan.xyz/
   - Guide (EN): https://loongclan.xyz/apps/xiangqi/
   - Guide (ZH): https://loongclan.xyz/zh/apps/xiangqi/
 
-- **Half-Page Verse (半纸诗声)**: Printable half-page Chinese classical poetry study cards paired with a screen-free dim-ink audio reading companion.
-  - Open: https://hp.loongclan.xyz/
-  - Guide (EN): https://loongclan.xyz/apps/hp/
-  - Guide (ZH): https://loongclan.xyz/zh/apps/hp/
+- **MultiChess · Old Friends (大家象棋 · 老友版)**: Real-time multiplayer team Chinese Chess with collaborative move voting, AI bot seat fill, tactical decision tokens, team voice messages, and large-print accessibility. (English & Chinese)
+  - Play: https://multichess.loongclan.xyz/
+  - Guide (EN): https://loongclan.xyz/apps/multichess/
+  - Guide (ZH): https://loongclan.xyz/zh/apps/multichess/
 
-- **Shizang & Wenmai (诗藏 · 文脉)**: Two Chinese literary puzzles in one ink-wash PWA—classical poetry deduction (Shizang) and 4x4 cultural motif connections (Wenmai).
+- **Shizang & Wenmai (诗藏 · 文脉)**: Two Chinese literary puzzles in one ink-wash PWA—classical poetry deduction (Shizang) and 4x4 cultural motif connections (Wenmai). (Chinese-core)
   - Play: https://words.loongclan.xyz/
   - Guide (EN): https://loongclan.xyz/apps/words/
   - Guide (ZH): https://loongclan.xyz/zh/apps/words/
 
-- **MultiChess · Old Friends (大家象棋 · 老友版)**: Real-time multiplayer team Chinese Chess with collaborative move voting, tactical decision tokens, team voice messages, and large-print accessibility.
-  - Play: https://multichess.loongclan.xyz/
-  - Guide (EN): https://loongclan.xyz/apps/multichess/
-  - Guide (ZH): https://loongclan.xyz/zh/apps/multichess/
+- **Half-Page Verse (半纸诗声)**: Printable half-page Chinese classical poetry study cards paired with a screen-free dim-ink audio reading companion. (Chinese)
+  - Open: https://hp.loongclan.xyz/
+  - Guide (EN): https://loongclan.xyz/apps/hp/
+  - Guide (ZH): https://loongclan.xyz/zh/apps/hp/
 
 ## Ecosystem & Architecture
 
 - Portal (EN): https://loongclan.xyz/
 - Portal (ZH): https://loongclan.xyz/zh/
+- Full LLM Reference: https://loongclan.xyz/llms-full.txt
 - Machine-readable App Registry: https://loongclan.xyz/registry.json
 - Privacy Policy: https://loongclan.xyz/privacy
 - Terms of Service: https://loongclan.xyz/terms

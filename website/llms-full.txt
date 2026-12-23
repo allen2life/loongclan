@@ -1,0 +1,95 @@
+# LoongClan (龙族 · loongclan.xyz) — Complete Ecosystem Reference
+
+> LoongClan is a constellation of five free, offline-first Chinese traditional culture web games and study PWAs. Every app runs directly in mobile and desktop browsers with zero login, zero ads, and optional zero-plaintext cross-device sync.
+
+- Canonical Portal (EN): https://loongclan.xyz/
+- Canonical Portal (ZH): https://loongclan.xyz/zh/
+- Concise Index: https://loongclan.xyz/llms.txt
+- App Registry JSON: https://loongclan.xyz/registry.json
+- Privacy Policy: https://loongclan.xyz/privacy
+- Terms of Service: https://loongclan.xyz/terms
+
+## Core Design Principles
+
+1. **Free & Ad-Free**: All five applications are free to play in any modern browser with no paywalls, pop-up ads, or third-party ad trackers.
+2. **Offline-First PWA**: Core single-player apps cache assets and content locally so users can play on flights, commutes, or offline devices.
+3. **Zero-Login by Default**: Players start immediately without creating an account, email, or password.
+4. **Optional 3-Part Passphrase Sync (SPEC_IDENTITY v1.1.0)**: Users who want to sync progress across devices enter a local `part1.part2.part3` passphrase. Dual SHA-256 hashes (`UserHash` for public leaderboards and `SyncToken` for private auth) are derived entirely in the browser; plaintext passphrases are never transmitted or stored on servers.
+5. **Bilingual Flagships + Dedicated Chinese Heritage Tools**: Flagship games (`7Drops`, `Xiangqi Blast`, `MultiChess`) support full English and Chinese interfaces, while classical poetry tools (`Shizang & Wenmai`, `Half-Page Verse`) focus on authentic Chinese literary content.
+
+---
+
+## 1. 7Drops (拾遗) — Daily Chinese Cultural Rare-Answer Quiz
+
+- **Live URL**: https://7drops.loongclan.xyz/
+- **Guide & FAQ (EN)**: https://loongclan.xyz/apps/7drops/
+- **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/7drops/
+- **Languages**: Full English & Chinese toggle, with Pinyin, English, and Chinese fuzzy answer matching.
+- **Category**: Daily Trivia / Cultural Word & Reasoning Game (PWA)
+- **What It Does**: Players answer 7 daily open-ended prompts spanning Chinese poetry, history, idioms, geography, and heritage. Instead of rewarding only the most obvious answer, 7Drops rewards rare, verified "Pearl" answers with higher rarity scores and bilingual cultural notes.
+- **Content Scale**: 95 non-repeating Classic Daily days (683 prompts, 17,852 accepted answers) plus 5 Curated 2.0 Scrolls (35 thematic drops, 1,375 verified answers).
+- **Sharing & Viral Loop**: Generates spoiler-free daily result share cards with direct challenge links (`?mode=daily&ref=daily_share_card`).
+- **Best For**: Fans of Wordle, Connections, daily trivia games, Chinese language learners, and anyone wanting a 3-minute daily dose of Chinese culture.
+
+## 2. Xiangqi Blast (棋阵风暴) — Tactical Chinese Chess Puzzle & Endgame Maker
+
+- **Live URL**: https://xiangqi.loongclan.xyz/
+- **Maker Mode URL**: https://xiangqi.loongclan.xyz/maker/
+- **Guide & FAQ (EN)**: https://loongclan.xyz/apps/xiangqi/
+- **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/xiangqi/
+- **Languages**: Full English & Chinese toggle.
+- **Category**: Strategy / Tactical Puzzle / Chinese Chess (Xiangqi) PWA
+- **What It Does**: A fast-paced solo tactical puzzle game based on Chinese Chess (Xiangqi) pieces and rules. Players deploy pieces, trigger chain combos, collect Loong Souls, and conquer 108 star stages, daily challenges, and endless runs. Includes a built-in 1-minute Puzzle Maker ("Set the Trap") where users design custom Xiangqi endgames and share them as direct URL challenges (`?p=` / `?p=&r=`).
+- **Technical Highlight**: Powered by a local C++ Xiangqi engine compiled to WebAssembly (`xiangqiblast-engine.wasm`) running 100% client-side with zero server latency.
+- **Best For**: Chess and Xiangqi enthusiasts, puzzle game players, and indie/WASM game fans.
+
+## 3. MultiChess · Old Friends (大家象棋 · 老友版) — Team-Up Multiplayer Xiangqi
+
+- **Live URL**: https://multichess.loongclan.xyz/
+- **Guide & FAQ (EN)**: https://loongclan.xyz/apps/multichess/
+- **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/multichess/
+- **Languages**: Full English & Chinese toggle.
+- **Category**: Real-Time Multiplayer Board Game
+- **What It Does**: A no-sign-up multiplayer Chinese Chess room where Red and Black each play as collaborative teams. Teammates vote on every move, spend tactical decision tokens to override votes at critical moments, and send team-only push-to-talk voice notes.
+- **Accessibility & Cold-Start Features**: Designed with large-print mobile-first pieces for multi-generational play (friends, parents, grandparents), end-of-game replay controls, and one-click AI bot fill so small groups can start immediately.
+- **Best For**: Families, friends playing remotely, and casual Xiangqi players who enjoy social team strategy.
+
+## 4. Shizang & Wenmai (诗藏 · 文脉) — Classical Poetry & Cultural Connections
+
+- **Live URL**: https://words.loongclan.xyz/
+- **Direct Modes**: https://words.loongclan.xyz/?mode=shizang and https://words.loongclan.xyz/?mode=wenmai
+- **Guide & FAQ (EN)**: https://loongclan.xyz/apps/words/
+- **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/words/
+- **Languages**: Chinese-core (authentic Tang/Song classical poetry and Chinese cultural motifs).
+- **Category**: Word Puzzle / Literary Deduction PWA
+- **What It Does**: Combines two daily ink-wash literary games in one app:
+  - **Shizang (诗藏)**: Deduce the exact master-crafted character ("炼字") in classical Tang and Song poems using tonal/ping-ze clues, unlocking literary commentary on completion.
+  - **Wenmai (文脉)**: Group 16 Chinese cultural terms into 4 thematic lineages (4x4 Connections-style deduction across philosophy, instruments, poetry, and history).
+- **Content Scale**: 300+ classical poems and 300+ Wenmai cultural connection issues, with traditional ink-seal share cards.
+- **Best For**: Native Chinese speakers, overseas Chinese communities, and advanced Chinese literature learners.
+
+## 5. Half-Page Verse (半纸诗声) — Printable Poetry Cards & Screen-Free Audio Companion
+
+- **Live URL**: https://hp.loongclan.xyz/
+- **Guide & FAQ (EN)**: https://loongclan.xyz/apps/hp/
+- **Guide & FAQ (ZH)**: https://loongclan.xyz/zh/apps/hp/
+- **Languages**: Chinese.
+- **Category**: Education / Family Study PWA
+- **What It Does**: A paper-first classical poetry learning companion for K-12 students and parents. Generates two-halves A4 printable sheets (poetry card on one half, illustration and calligraphy grid on the other) paired with a dim-ink, screen-free 3-stage audio recitation mode and daily study log.
+- **Best For**: Chinese-speaking families and parents looking for a screen-free way to help children memorize and practice classical Chinese poetry.
+
+---
+
+## Frequently Asked Questions
+
+**Q: Do I need to register or pay to play LoongClan games?**
+A: No. All five apps are free, ad-free, and playable immediately without creating an account.
+
+**Q: Which LoongClan games support English?**
+A: 7Drops, Xiangqi Blast, and MultiChess all offer full English and Chinese interfaces. Shizang & Wenmai and Half-Page Verse are designed around Chinese-language classical poetry.
+
+**Q: Do LoongClan apps work offline on mobile?**
+A: Yes. 7Drops, Xiangqi Blast, Shizang & Wenmai, and Half-Page Verse are Progressive Web Apps (PWAs) that run locally in your mobile browser and support offline play after initial load. MultiChess requires an internet connection for real-time multiplayer rooms.
+
+**Q: How does cross-device sync work without an account?**
+A: LoongClan uses an optional 3-part passphrase (`part1.part2.part3`). Your browser hashes it locally via SHA-256 into a public `UserHash` and a private `SyncToken`. Plaintext passphrases never leave your device.
