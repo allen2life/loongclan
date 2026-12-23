@@ -60,7 +60,9 @@ jobs:
                 "https://loongclan.xyz/zh/apps/words/",
                 "https://loongclan.xyz/apps/hp/",
                 "https://loongclan.xyz/zh/apps/hp/",
-                "https://loongclan.xyz/guides/xiangqi-for-chess-players/"
+                "https://loongclan.xyz/guides/xiangqi-for-chess-players/",
+                "https://loongclan.xyz/guides/daily-chinese-culture-games/",
+                "https://loongclan.xyz/guides/offline-browser-board-games/"
               ]
             }'
           cat /tmp/indexnow.out || true
