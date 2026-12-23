@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updatedAt": "2026-12-20T12:52:00Z",
+  "updatedAt": "2026-12-23T00:22:00Z",
   "brand": {
     "name": {
       "en": "LoongClan",
@@ -43,20 +43,20 @@
       "icon": "https://loongclan.xyz/img/logo_xiangqi_128.jpg"
     },
     {
-      "appId": "hp",
-      "order": 3,
-      "status": "live",
+      "appId": "multichess",
       "name": {
-        "en": "Half-Page Verse",
-        "zh": "半纸诗声"
+        "zh": "大家象棋 · 老友版",
+        "en": "MultiChess · Old Friends"
       },
       "tagline": {
-        "en": "Printable classical poetry cards & screen-free audio companion",
-        "zh": "可打印古诗词日课笺与深墨微光声律伴读"
+        "zh": "多人组队投票下象棋，大字适老、队内语音、零账号开玩",
+        "en": "Team-up Xiangqi with move voting, decision tokens, team voice & large print"
       },
-      "url": "https://hp.loongclan.xyz/",
-      "landingUrl": "https://loongclan.xyz/apps/hp/",
-      "icon": "https://loongclan.xyz/img/logo_recite.png"
+      "url": "https://multichess.loongclan.xyz/",
+      "landingUrl": "https://loongclan.xyz/apps/multichess/",
+      "status": "live",
+      "order": 3,
+      "icon": "https://loongclan.xyz/img/logo_multichess.svg"
     },
     {
       "appId": "words",
@@ -75,20 +75,20 @@
       "icon": "https://loongclan.xyz/img/logo_shizang.svg"
     },
     {
-      "appId": "multichess",
+      "appId": "hp",
+      "order": 5,
+      "status": "live",
       "name": {
-        "zh": "大家象棋 · 老友版",
-        "en": "MultiChess · Old Friends"
+        "en": "Half-Page Verse",
+        "zh": "半纸诗声"
       },
       "tagline": {
-        "zh": "多人组队投票下象棋，大字适老、队内语音、零账号开玩",
-        "en": "Team-up Xiangqi with move voting, decision tokens, team voice & large print"
+        "en": "Printable classical poetry cards & screen-free audio companion",
+        "zh": "可打印古诗词日课笺与深墨微光声律伴读"
       },
-      "url": "https://multichess.loongclan.xyz/",
-      "landingUrl": "https://loongclan.xyz/apps/multichess/",
-      "status": "live",
-      "order": 5,
-      "icon": "https://loongclan.xyz/img/logo_multichess.svg"
+      "url": "https://hp.loongclan.xyz/",
+      "landingUrl": "https://loongclan.xyz/apps/hp/",
+      "icon": "https://loongclan.xyz/img/logo_recite.png"
     }
   ]
 }
